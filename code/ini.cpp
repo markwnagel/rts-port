@@ -178,7 +178,8 @@ bool INIClass::Clear(char const * section, char const * entry)
  *=============================================================================================*/
 bool INIClass::Load(FileClass & file)
 {
-	return(Load(FileStraw(file)));
+	FileStraw straw_tmp(file);	// modified version: named (temporaries cannot bind to non-const refs)
+	return(Load(straw_tmp));
 }
 
 
@@ -314,7 +315,8 @@ bool INIClass::Load(Straw & file)
  *=============================================================================================*/
 int INIClass::Save(FileClass & file) const
 {
-	return(Save(FilePipe(file)));
+	FilePipe pipe_tmp(file);	// modified version: named (temporaries cannot bind to non-const refs)
+	return(Save(pipe_tmp));
 }
 
 

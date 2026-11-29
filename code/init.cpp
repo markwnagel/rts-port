@@ -274,14 +274,16 @@ bool Init_Game(int , char * [])
 	/*
 	**	Find and process any rules for this game.
 	*/
-	if (RuleINI.Load(CCFileClass("RULES.INI"), false)) {
+	CCFileClass file_tmp("RULES.INI");	// modified version: named (temporaries cannot bind to non-const refs)
+	if (RuleINI.Load(file_tmp, false)) {
 		Rule.Process(RuleINI);
 	}
 #ifdef FIXIT_CSII	//	checked - ajw 9/28/98
 	//  Aftermath runtime change 9/29/98
 	//	This is safe to do, as only rules for aftermath units are included in this ini.
 	if (Is_Aftermath_Installed() == true) {
-		if (AftermathINI.Load(CCFileClass("AFTRMATH.INI"), false)) {
+		CCFileClass file_tmp("AFTRMATH.INI");	// modified version: named (temporaries cannot bind to non-const refs)
+		if (AftermathINI.Load(file_tmp, false)) {
 			Rule.Process(AftermathINI);
 		}
 	}
@@ -545,7 +547,8 @@ bool Select_Game(bool fade)
 	**	Init multiplayer game scores.  Let Wins accumulate; just init the current
 	** Kills for this game.  Kills of -1 means this player didn't play this round.
 	*/
-	for (int i = 0 ; i < MAX_MULTI_GAMES; i++) {
+	int i;	// modified version: old for-scope rule, i is used again below
+	for (i = 0 ; i < MAX_MULTI_GAMES; i++) {
 		Session.Score[i].Kills[Session.CurGame] = -1;
 	}
 
@@ -2219,7 +2222,8 @@ long Obfuscate(char const * string)
 	**	Ensure that only visible ASCII characters compose the key phrase. This
 	**	discourages the direct forced illegal character input method of attack.
 	*/
-	for (int index = 0; index < length; index++) {
+	int index;
+	for (index = 0; index < length; index++) {
 		if (!isgraph(buffer[index])) {
 			buffer[index] = 'A' + (index%26);
 		}
@@ -2565,7 +2569,8 @@ static void Init_Color_Remaps(void)
 			ptr[color] = color;
 		}
 
-		for (int index = 0; index < 16; index++) {
+		int index;
+		for (index = 0; index < 16; index++) {
 			ptr[HidPage.Get_Pixel(index, 0)] = HidPage.Get_Pixel(index, pcolor);
 		}
 		for (index = 0; index < 6; index++) {
@@ -3409,7 +3414,8 @@ static void Init_Bulk_Data(void)
 	**	Fetch the tutorial message data.
 	*/
 	INIClass ini;
-	ini.Load(CCFileClass("TUTORIAL.INI"));
+	CCFileClass file_tmp("TUTORIAL.INI");	// modified version: named (temporaries cannot bind to non-const refs)
+	ini.Load(file_tmp);
 	for (int index = 0; index < ARRAY_SIZE(TutorialText); index++) {
 		TutorialText[index] = NULL;
 

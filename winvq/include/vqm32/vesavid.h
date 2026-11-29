@@ -38,7 +38,7 @@
 *
 ****************************************************************************/
 
-#ifndef __WATCOMC__
+#if !defined(__WATCOMC__) && !defined(__GNUC__)	/* modified version: GCC takes the Watcom path */
 #include <pharlap.h>
 #else
 #include "realmode.h"

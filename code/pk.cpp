@@ -43,6 +43,7 @@
  *   PKey::PKey -- Construct a key using encoded strings.                                      *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
+#include	<string.h>	// memmove (modified version)
 #include	"pk.h"
 #include	"rndstraw.h"
 

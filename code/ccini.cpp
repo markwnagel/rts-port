@@ -109,7 +109,8 @@
  *=============================================================================================*/
 bool CCINIClass::Load(FileClass & file, bool withdigest)
 {
-	return(Load(FileStraw(file), withdigest));
+	FileStraw straw_tmp(file);	// modified version: named (temporaries cannot bind to non-const refs)
+	return(Load(straw_tmp, withdigest));
 }
 
 
@@ -185,7 +186,8 @@ bool CCINIClass::Load(Straw & file, bool withdigest)
  *=============================================================================================*/
 int CCINIClass::Save(FileClass & file, bool withdigest) const
 {
-	return(Save(FilePipe(file), withdigest));
+	FilePipe pipe_tmp(file);	// modified version: named (temporaries cannot bind to non-const refs)
+	return(Save(pipe_tmp, withdigest));
 }
 
 

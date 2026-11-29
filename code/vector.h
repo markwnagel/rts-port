@@ -294,4 +294,6 @@ class BooleanVectorClass
 		VectorClass<unsigned char> BitArray;
 };
 
+#include	"vectmpl.h"	// modified version: template bodies
+
 #endif

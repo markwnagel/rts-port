@@ -1406,7 +1406,7 @@ void NullModemClass::Mono_Debug_Print(int,int refresh)
  *   06/02/1995 DRD : Created.                                             *
  *   8/2/96      ST : Added Win32 support                                  *
  *=========================================================================*/
-int NullModemClass::Detect_Modem( SerialSettingsType *settings, bool reconnect )
+int NullModemClass::Detect_Modem( SerialSettingsType *settings, int reconnect )
 {
 	/*------------------------------------------------------------------------
 	Button Enumerations
@@ -1428,7 +1428,7 @@ int NullModemClass::Detect_Modem( SerialSettingsType *settings, bool reconnect )
 	------------------------------------------------------------------------*/
 	strcpy( buffer, Text_String( TXT_INITIALIZING_MODEM ) );
 
-	Fancy_Text_Print(TXT_NONE, 0, 0, TBLACK, TBLACK, TPF_TEXT);
+	Fancy_Text_Print(TXT_NONE, 0, 0, (RemapControlType *)0, TBLACK, TPF_TEXT);
 	int lines = Format_Window_String(buffer, SeenBuff.Get_Height(), width, height);
 
 	width = max(width, 90 * RESFACTOR);
@@ -1671,7 +1671,7 @@ int NullModemClass::Detect_Modem( SerialSettingsType *settings, bool reconnect )
  *   06/02/1995 DRD : Created.                                             *
  *   8/2/96      ST : Win32 support                                        *
  *=========================================================================*/
-DialStatusType NullModemClass::Dial_Modem( char *string, DialMethodType method, bool reconnect )
+DialStatusType NullModemClass::Dial_Modem( char *string, DialMethodType method, int reconnect )
 {
 	/*
 	** Get the resolution factor
@@ -1709,7 +1709,7 @@ DialStatusType NullModemClass::Dial_Modem( char *string, DialMethodType method, 
 		strcpy( buffer, Text_String( TXT_DIALING ) );
 	}
 
-	Fancy_Text_Print(TXT_NONE,0,0,TBLACK,TBLACK,TPF_TEXT);
+	Fancy_Text_Print(TXT_NONE,0,0,(RemapControlType *)0,TBLACK,TPF_TEXT);
 	Format_Window_String(buffer, SeenBuff.Get_Height(), width, height);
 
 	int text_width = width;
@@ -1863,7 +1863,7 @@ DialStatusType NullModemClass::Dial_Modem( char *string, DialMethodType method, 
  *   06/02/1995 DRD : Created.                                             *
  *   8/2/96      ST : Added Win32 support                                  *
  *=========================================================================*/
-DialStatusType NullModemClass::Answer_Modem( bool reconnect )
+DialStatusType NullModemClass::Answer_Modem( int reconnect )
 {
 	/*
 	** Get the resolution factor
@@ -1914,7 +1914,7 @@ DialStatusType NullModemClass::Answer_Modem( bool reconnect )
 		strcpy( text_buffer, Text_String( TXT_WAITING_FOR_CALL ) );
 	}
 
-	Fancy_Text_Print(TXT_NONE, 0, 0, TBLACK, TBLACK, TPF_TEXT);
+	Fancy_Text_Print(TXT_NONE, 0, 0, (RemapControlType *)0, TBLACK, TPF_TEXT);
 	Format_Window_String(text_buffer, SeenBuff.Get_Height(), width, height);
 
 	text_width = width;
@@ -2026,7 +2026,7 @@ DialStatusType NullModemClass::Answer_Modem( bool reconnect )
 
 				strcpy( text_buffer, Text_String( TXT_ANSWERING ) );
 
-				Fancy_Text_Print(TXT_NONE,0,0,TBLACK,TBLACK,TPF_TEXT);
+				Fancy_Text_Print(TXT_NONE,0,0,(RemapControlType *)0,TBLACK,TPF_TEXT);
 				Format_Window_String(text_buffer, SeenBuff.Get_Height(), width, height);
 
 				text_width = width;
@@ -2118,7 +2118,7 @@ DialStatusType NullModemClass::Answer_Modem( bool reconnect )
  *   06/02/1995 DRD : Created.                                             *
  *   8/2/96         : Added Win32 support                                  *
  *=========================================================================*/
-bool NullModemClass::Hangup_Modem( void )
+int NullModemClass::Hangup_Modem( void )
 {
 	int status;
 	int delay;

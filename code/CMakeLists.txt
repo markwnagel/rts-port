@@ -150,6 +150,7 @@ add_executable(game WIN32
     odata.cpp
     options.cpp
     overlay.cpp
+    passedit.cpp
     palette.cpp
     packet.cpp
     pipe.cpp
@@ -248,7 +249,7 @@ add_executable(game WIN32
 # Game headers are found only by #include "..."; the library's identically
 # named headers (mouse.h, defines.h, ...) by #include <...>, as with Watcom.
 target_compile_options(game PRIVATE -iquote ${CMAKE_CURRENT_SOURCE_DIR})
-target_compile_definitions(game PRIVATE PORT_GAME_TU WINSOCK_IPX ${GAME_LANGUAGE}=1)
+target_compile_definitions(game PRIVATE PORT_GAME_TU WOLAPI_INTEGRATION WINSOCK_IPX ${GAME_LANGUAGE}=1)
 target_link_libraries(game PRIVATE wwlib vqa port_compat
     ddraw dsound dxguid winmm wsock32 ws2_32 ole32 oleaut32 uuid gdi32 user32)
 

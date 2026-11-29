@@ -189,7 +189,8 @@ static void Put_All(Pipe & pipe, int save_net)
 
 	int count = MapTriggers.Count();
 	pipe.Put(&count, sizeof(count));
-	for (int index = 0; index < MapTriggers.Count(); index++) {
+	int index;
+	for (index = 0; index < MapTriggers.Count(); index++) {
 		TARGET target = MapTriggers[index]->As_Target();
 		pipe.Put(&target, sizeof(target));
 	}
@@ -680,7 +681,8 @@ bool Load_Game(int id)
 	int count;
 	straw.Get(&count, sizeof(count));
 	MapTriggers.Clear();
-	for (int index = 0; index < count; index++) {
+	int index;
+	for (index = 0; index < count; index++) {
 		TARGET target;
 		straw.Get(&target, sizeof(target));
 		MapTriggers.Add(As_Trigger(target));
@@ -879,7 +881,8 @@ bool Load_Game(int id)
 	**	Rescan the scenario file for any rules updates.
 	*/
 	CCINIClass ini;
-	int result = ini.Load(CCFileClass(Scen.ScenarioName), true);
+	CCFileClass file_tmp(Scen.ScenarioName);	// modified version: named (temporaries cannot bind to non-const refs)
+	int result = ini.Load(file_tmp, true);
 
 	/*
 	**	Reset the rules values to their initial settings.
@@ -958,7 +961,8 @@ if(Special.IsFromWChat || SpawnedFromWChat) {
 		     	}
 			}
 			CCINIClass mpini;
-			if (mpini.Load(CCFileClass("MPLAYER.INI"), false)) {
+			CCFileClass file_tmp("MPLAYER.INI");	// modified version: named (temporaries cannot bind to non-const refs)
+			if (mpini.Load(file_tmp, false)) {
 				Rule.General(mpini);
 				Rule.Recharge(mpini);
 				Rule.AI(mpini);

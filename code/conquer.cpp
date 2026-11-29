@@ -3330,7 +3330,8 @@ void const * Get_Radar_Icon(void const * shapefile, int shapenum, int frames, in
 				for (int iconx = 0; iconx < icon_width; iconx ++) {
 #ifdef WIN32
 
-					for (int y = 0; y < zoomfactor; y++) {
+					int y;
+					for (y = 0; y < zoomfactor; y++) {
 						for (int x = 0; x < zoomfactor; x++) {
 							int getx = (iconx * 24) + (x * val) + (zoomfactor / 2);
 							int gety = (icony * 24) + (y * val) + (zoomfactor / 2);
@@ -3339,7 +3340,8 @@ void const * Get_Radar_Icon(void const * shapefile, int shapenum, int frames, in
 									pixel	= *(char *)((char *)ptr + ((gety - _offy[lp]) * pixel_width) + getx-_offx[lp]);
 
 #else	//WIN32
-					for (int y = 0; y < 3; y++) {
+					int y;
+					for (y = 0; y < 3; y++) {
 						for (int x = 0; x < 3; x++) {
 							int getx = (iconx * 24) + (x << 3) + 4;
 							int gety = (icony * 24) + (y << 3) + 4;
@@ -3600,7 +3602,8 @@ Rect const Shape_Dimensions(void const * shapedata, int shapenum)
 	/*
 	**	Find top edge of the shape.
 	*/
-	for (int y = 0; y <= ylimit; y++) {
+	int y;
+	for (y = 0; y <= ylimit; y++) {
 		for (int x = 0; x <= xlimit; x++) {
 			if (shape[y*width + x] != 0) {
 				rect.Y = y;
@@ -3628,7 +3631,8 @@ Rect const Shape_Dimensions(void const * shapedata, int shapenum)
 	/*
 	**	Find left edge of the shape.
 	*/
-	for (int x = 0; x < rect.X; x++) {
+	int x;
+	for (x = 0; x < rect.X; x++) {
 		for (y = rect.Y; y < rect.Y+rect.Height; y++) {
 			if (shape[y*width + x] != 0) {
 				rect.X = x;

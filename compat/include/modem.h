@@ -17,6 +17,13 @@
 #define COM2 1
 #define COM3 2
 #define COM4 3
+#define COM5 4
+#define COM6 5
+#define COM7 6
+#define COM8 7
+
+/* Modem status bits (UART MSR layout), as Greenleaf defined them. */
+enum { CTS_SET = 0x10, DSR_SET = 0x20, RI_SET = 0x40, CD_SET = 0x80 };
 
 #define NOKEY 0
 

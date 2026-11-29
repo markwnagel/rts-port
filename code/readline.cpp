@@ -60,7 +60,8 @@ void strtrim(char * buffer)
 
 int Read_Line(FileClass & file, char * buffer, int len, bool & eof)
 {
-	return(Read_Line(FileStraw(file), buffer, len, eof));
+	FileStraw straw_tmp(file);	// modified version: named (temporaries cannot bind to non-const refs)
+	return(Read_Line(straw_tmp, buffer, len, eof));
 }
 
 

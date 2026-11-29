@@ -67,7 +67,7 @@
 #include "memflag.h"
 #include "audio.h"
 
-extern	DebugBuffer[];
+extern	char DebugBuffer[];
 
 /***************************************************************************
 ** All routines past this point must be locked for the sound driver to	  **

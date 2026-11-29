@@ -40,7 +40,7 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include	<stdlib.h>
-#include	<iostream.h>
+/* #include <iostream.h>  -- modified version: unused, and not a modern header */
 #include	"sha.h"
 
 

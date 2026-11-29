@@ -42,6 +42,7 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 
+#include	<string.h>	// memmove (modified version)
 #include	"pkpipe.h"
 
 

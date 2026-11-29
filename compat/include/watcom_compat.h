@@ -16,6 +16,11 @@
 #define WIN32 1
 #endif
 
+/* Watcom accepted the bare calling-convention keywords. */
+#ifndef cdecl
+#define cdecl __cdecl
+#endif
+
 /* Segment/pointer-model keywords have no meaning in a flat 32-bit model. */
 #define far
 #define near
@@ -42,7 +47,12 @@
 #define _WRITE  0x0002
 
 /* Watcom's <stdlib.h> supplied min()/max() macros to C++ code as well.
- * (MinGW's minwindef.h only does so for C.) */
+ * (MinGW's minwindef.h only does so for C.) libstdc++'s c++config.h
+ * #undefs min/max, so pull it in first; its include guard keeps it from
+ * running again. Code here must not use std::min/std::max. */
+#ifdef __cplusplus
+#include <cstddef>
+#endif
 #ifndef max
 #define max(a, b) (((a) > (b)) ? (a) : (b))
 #endif

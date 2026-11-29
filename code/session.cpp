@@ -743,7 +743,8 @@ void SessionClass::Read_MultiPlayer_Settings (void)
 
 	//	Create filename and read the file.
 	INIClass ini;
-	if (ini.Load(RawFileClass(CONFIG_FILE_NAME))) {
+	RawFileClass file_tmp(CONFIG_FILE_NAME);	// modified version: named (temporaries cannot bind to non-const refs)
+	if (ini.Load(file_tmp)) {
 
 		//	Get the player's last-used Handle
 		ini.Get_String("MultiPlayer", "Handle", "Noname", Handle, sizeof(Handle));
@@ -811,7 +812,8 @@ void SessionClass::Read_MultiPlayer_Settings (void)
 		}
 
 		int initcount = ini.Entry_Count("InitStrings");
-		for (int index = 0; index < initcount; index++) {
+		int index;
+		for (index = 0; index < initcount; index++) {
 			entry = new char[ INITSTRBUF_MAX ];
 			entry[0] = 0;
 			ini.Get_String("InitStrings", ini.Get_Entry("InitStrings", index), NULL, entry, INITSTRBUF_MAX);

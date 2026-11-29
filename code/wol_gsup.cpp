@@ -1050,7 +1050,8 @@ RESULT_WOLGSUP WOL_GameSetupDialog::Show()
 				if( *szScenarioDesc )
 				{
 					//	Language translation.
-					for (int ii = 0; EngMisStr[ii] != NULL;  ii++) {
+					int ii;
+					for (ii = 0; EngMisStr[ii] != NULL;  ii++) {
 						if (!strcmp( szScenarioDesc, EngMisStr[ii]) ) {
 							#if defined(GERMAN) || defined(FRENCH)
 								//sprintf(txt, "%s %s", Text_String(TXT_SCENARIO_COLON), EngMisStr[ii+1]);
@@ -3216,7 +3217,8 @@ void WOL_GameSetupDialog::TriggerGameStart( char* szGoMessage )
 	//	cause "unacceptedness" of guests to occur.
 
 	//	Clear colors in list.
-	for( int iItem = 0; iItem < pILPlayers->Count(); iItem++ )
+	int iItem;
+	for (iItem = 0; iItem < pILPlayers->Count(); iItem++ )
 		pILPlayers->Set_Item_Color( iItem, &ColorRemaps[ PCOLOR_NONE ] );
 
 	//	Parse szGoMessage to iterate through players.

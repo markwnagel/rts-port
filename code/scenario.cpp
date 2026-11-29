@@ -271,7 +271,8 @@ bool ScenarioClass::Set_Global_To(int global, bool value)
 			**	global being set/cleared, then if there is an elapsed time event associated, it
 			**	will be reset at this time.
 			*/
-			for (int index = 0; index < Triggers.Count(); index++) {
+			int index;
+			for (index = 0; index < Triggers.Count(); index++) {
 				TriggerClass * tp = Triggers.Ptr(index);
 				if ((tp->Class->Event1.Event == TEVENT_GLOBAL_SET || tp->Class->Event1.Event == TEVENT_GLOBAL_CLEAR) && tp->Class->Event1.Data.Value == global) {
 					tp->Class->Event2.Reset(tp->Event1);
@@ -472,7 +473,8 @@ bool Read_Scenario(char * name)
 		     	}
 			}
 			CCINIClass ini;
-			if (ini.Load(CCFileClass("MPLAYER.INI"), false)) {
+			CCFileClass file_tmp("MPLAYER.INI");	// modified version: named (temporaries cannot bind to non-const refs)
+			if (ini.Load(file_tmp, false)) {
 				Rule.General(ini);
 				Rule.Recharge(ini);
 				Rule.AI(ini);
@@ -524,7 +526,8 @@ void Fill_In_Data(void)
 	*/
 	ScenarioInit++;
 
-	for (int index = 0; index < Buildings.Count(); index++) {
+	int index;
+	for (index = 0; index < Buildings.Count(); index++) {
 		Buildings.Ptr(index)->Update_Buildables();
 	}
 
@@ -1315,7 +1318,7 @@ bool Restate_Mission(char const * name, int button1, int button2)
 #define	BUTTON_2		2
 #define	BUTTON_3		3
 #define	BUTTON_FLAG	0x8000
-bool BGMessageBox(char const * msg, int btn1, int btn2)
+int BGMessageBox(char const * msg, int btn1, int btn2)
 {
 #define BUFFSIZE 511
 	char buffer[BUFFSIZE];
@@ -2349,7 +2352,8 @@ bool Read_Scenario_INI(char * fname, bool )
 	**	the mission.ini file.  VG 10/17/96
 	*/
 	INIClass mini;
-	mini.Load(CCFileClass("MISSION.INI"));
+	CCFileClass file_tmp("MISSION.INI");	// modified version: named (temporaries cannot bind to non-const refs)
+	mini.Load(file_tmp);
 	mini.Get_TextBlock(fname, Scen.BriefingText, sizeof(Scen.BriefingText));
 
 	/*

@@ -87,7 +87,7 @@ bool Get_Broadcast_Addresses (void)
 
 	RemapControlType * scheme = GadgetClass::Get_Color_Scheme();
 
-	Fancy_Text_Print(TXT_NONE,0,0,TBLACK,TBLACK,TPF_6PT_GRAD | TPF_NOSHADOW);
+	Fancy_Text_Print(TXT_NONE,0,0,(RemapControlType *)0,TBLACK,TPF_6PT_GRAD | TPF_NOSHADOW);
 	Format_Window_String("IP Addresses", SeenBuff.Get_Height(), width, height);
 
 
@@ -112,7 +112,8 @@ bool Get_Broadcast_Addresses (void)
 	CCINIClass ip_ini;
 	int res=0;
 
-	if (ip_ini.Load(CCFileClass("IP.INI"), false)) {
+	CCFileClass file_tmp("IP.INI");	// modified version: named (temporaries cannot bind to non-const refs)
+	if (ip_ini.Load(file_tmp, false)) {
 		int entry=0;
 		char entry_name[16];
 		do {

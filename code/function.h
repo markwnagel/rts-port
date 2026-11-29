@@ -1015,17 +1015,17 @@ extern CCPtr<TemplateTypeClass>	y24;
 extern CCPtr<TerrainTypeClass>	y25;
 extern CCPtr<OverlayTypeClass>	y26;
 extern CCPtr<SmudgeTypeClass>		y27;
-class DynamicVectorClass<CCPtr<TeamTypeClass> >;
+// class DynamicVectorClass<CCPtr<TeamTypeClass> >;	// modified version: Watcom instantiation hint; see vectmpl.h
 extern DynamicVectorClass<CCPtr<TeamTypeClass> > y002;
-class DynamicVectorClass<CCPtr<TriggerTypeClass> >;
+// class DynamicVectorClass<CCPtr<TriggerTypeClass> >;	// modified version: Watcom instantiation hint; see vectmpl.h
 extern DynamicVectorClass<CCPtr<TriggerTypeClass> > y001;
-class DynamicVectorClass<TeamMissionClass *>;
+// class DynamicVectorClass<TeamMissionClass *>;	// modified version: Watcom instantiation hint; see vectmpl.h
 extern DynamicVectorClass<TeamMissionClass *> xxx1;
-class DynamicVectorClass<EventChoiceClass *>;
+// class DynamicVectorClass<EventChoiceClass *>;	// modified version: Watcom instantiation hint; see vectmpl.h
 extern DynamicVectorClass<EventChoiceClass *> xxx2;
-class DynamicVectorClass<ActionChoiceClass *>;
+// class DynamicVectorClass<ActionChoiceClass *>;	// modified version: Watcom instantiation hint; see vectmpl.h
 extern DynamicVectorClass<ActionChoiceClass *> xxx3;
-class DynamicVectorClass<EgoClass *>;
+// class DynamicVectorClass<EgoClass *>;	// modified version: Watcom instantiation hint; see vectmpl.h
 extern DynamicVectorClass<EgoClass *> whatever;
 
 #endif

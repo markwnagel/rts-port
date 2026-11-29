@@ -849,6 +849,7 @@ class HouseClass {
 		**	This structure is used to record a build request as determined by
 		**	the house AI processing. Higher priority build requests take precidence.
 		*/
+	public:	// modified version: TFixedIHeapClass<BuildChoiceClass> is specialized in house.cpp
 		struct BuildChoiceClass {
 			static void * operator new(size_t, void * ptr) {return(ptr);};
 			UrgencyType	Urgency;			// The urgency of the build request.
@@ -862,6 +863,7 @@ class HouseClass {
 			void Decode_Pointers(void) {};
 		};
 
+	private:
 		static TFixedIHeapClass<BuildChoiceClass> BuildChoice;
 
 
