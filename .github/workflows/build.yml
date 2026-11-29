@@ -21,21 +21,18 @@ jobs:
           path: build/code/game.exe
 
   linux-sdl2:
-    # The SDL2 port in progress: 32-bit Linux, library and integration test.
+    # The SDL2 port in progress: 32-bit Linux, library, tests and start-up.
+    # Runs in a plain Ubuntu container: the runner image's own GLib packages
+    # conflict with the 32-bit ones that 32-bit SDL2 needs.
     runs-on: ubuntu-24.04
+    container: ubuntu:24.04
     steps:
       - uses: actions/checkout@v4
       - name: Install toolchain
         run: |
-          sudo dpkg --add-architecture i386
-          sudo apt-get update
-          sudo apt-get install -y cmake ninja-build gcc-multilib g++-multilib
-          # The runner's preinstalled 64-bit GLib dev packages can conflict with
-          # the 32-bit ones libsdl2-dev:i386 needs; remove them and retry if so.
-          sudo apt-get install -y libsdl2-dev:i386 || {
-            sudo apt-get remove -y libglib2.0-dev libglib2.0-dev-bin
-            sudo apt-get install -y libsdl2-dev:i386
-          }
+          dpkg --add-architecture i386
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y cmake ninja-build gcc-multilib g++-multilib libsdl2-dev:i386
       - name: Configure
         run: cmake -S . -B build-sdl -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/linux-i686.cmake
       - name: Build
