@@ -46,6 +46,7 @@
 #define SECOND(dt) ((dt & 0x0000001F) << 1)
 
 #include	<io.h>
+#include	<stdio.h>	// SEEK_* (Watcom declared these in io.h)
 #include	<stddef.h>
 
 #ifndef READ

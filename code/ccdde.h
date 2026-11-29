@@ -42,7 +42,7 @@
 
 #ifdef WIN32
 
-#include "dde.h"
+#include "ddeclass.h"
 
 class DDEServerClass {
 

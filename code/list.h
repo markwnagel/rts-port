@@ -38,9 +38,19 @@
 #ifndef LIST_H
 #define LIST_H
 
-#include "control.h"
+#include "controlgadget.h"
 #include "shapebtn.h"
 #include "slider.h"
+
+/*
+**	Modified version: the template below uses SeenBuff, which externs.h declares
+**	later. Standard C++ requires non-dependent names to be declared first.
+*/
+#ifdef WIN32
+extern GraphicViewPortClass	SeenBuff;
+#else
+extern GraphicBufferClass	SeenBuff;
+#endif
 
 
 /***************************************************************************

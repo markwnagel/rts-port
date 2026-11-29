@@ -1,0 +1,59 @@
+/*
+ * watcom_compat.h - force-included into every translation unit.
+ *
+ * Part of a modified version of the GPL v3 Westwood/EA source release.
+ * Maps Watcom C/C++ 10.6 and DOS-extender keywords onto modern compilers.
+ */
+#ifndef WATCOM_COMPAT_H
+#define WATCOM_COMPAT_H
+
+/* Watcom predefined only __NT__ for Win32 targets. MinGW also predefines
+ * WIN32, which the library headers use to mean "windows.h already included"
+ * (see win32lib/include/wwstd.h). The game's makefile passed /DWIN32=1, so
+ * the game target defines PORT_GAME_TU to keep it. */
+#undef WIN32
+#ifdef PORT_GAME_TU
+#define WIN32 1
+#endif
+
+/* Segment/pointer-model keywords have no meaning in a flat 32-bit model. */
+#define far
+#define near
+#define huge
+#define _far
+#define _near
+#define _huge
+#define __far
+#define __near
+#define __huge
+#define __interrupt
+#define _interrupt
+#define __loadds
+#define _loadds
+#define __saveregs
+#define _saveregs
+#define __export
+#define _export
+
+
+/* FILE flag bits from Watcom's <stdio.h>; the libraries spell their file
+ * access rights READ/WRITE as these. */
+#define _READ   0x0001
+#define _WRITE  0x0002
+
+/* Watcom's <stdlib.h> supplied min()/max() macros to C++ code as well.
+ * (MinGW's minwindef.h only does so for C.) */
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+
+/* Watcom 10.6 had no bool; the sources define one unless this is set.
+ * Modern C++ has a native bool, so suppress the old enum/typedef. */
+#ifdef __cplusplus
+#define TRUE_FALSE_DEFINED
+#endif
+
+#endif

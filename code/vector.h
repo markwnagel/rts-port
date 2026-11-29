@@ -65,8 +65,7 @@
 #include	<stdlib.h>
 #include	<stddef.h>
 
-inline void * operator new(size_t , void * pointer) {return(pointer);}
-inline void * operator new[](size_t , void * pointer) {return(pointer);}
+#include <new>	// placement new (the original defined its own; modern C++ provides it)
 
 
 /**************************************************************************

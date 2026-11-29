@@ -61,7 +61,7 @@
 #include <wwstd.h>
 #include <rawfile.h>
 #include <file.h>
-#include "profile.h"
+#include "wwprofile.h"
 
 extern "C"{
 unsigned	ProfileList	[PROFILE_RATE*60*MAX_PROFILE_TIME];

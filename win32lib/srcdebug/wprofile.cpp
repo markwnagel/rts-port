@@ -87,7 +87,7 @@
 #include <wwstd.h>
 #include <rawfile.h>
 #include <file.h>
-#include "profile.h"
+#include "wwprofile.h"
 #include <vdmdbg.h>
 #include <timer.h>
 

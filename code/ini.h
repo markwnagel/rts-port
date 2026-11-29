@@ -46,7 +46,7 @@
 #include	"pk.h"
 #include	"fixed.h"
 #include	"crc.h"
-#include	"search.h"
+#include	"indexsearch.h"
 
 /*
 **	This is an INI database handler class. It handles a database with a disk format identical

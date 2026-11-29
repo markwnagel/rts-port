@@ -59,10 +59,10 @@
 #include <timer.h>
 #include <ww_win.h>
 #include <wsa.h>
-#include <profile.h>
+#include <wwprofile.h>
 
 
 
 #endif // WWLIB32_H
 
-
+

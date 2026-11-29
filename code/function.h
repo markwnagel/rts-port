@@ -322,7 +322,7 @@ CELL Coord_Cell(COORDINATE coord);
 #include	"theme.h"
 #include	"link.h"
 #include	"gadget.h"
-#include	"control.h"
+#include	"controlgadget.h"
 #include	"toggle.h"
 #include	"checkbox.h"
 #include	"shapebtn.h"

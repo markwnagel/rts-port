@@ -39,9 +39,7 @@
 #include <mem.h>
 #include <string.h>
 
-enum {false=0,true=1};
-typedef int bool;
-
+/* Modified version: removed "enum {false,true}; typedef int bool;" (C++ has bool). */
 #include "packet.h"
 
 
