@@ -94,7 +94,6 @@ add_executable(game WIN32
     idata.cpp
     infantry.cpp
     ini.cpp
-    ini.cpp
     init.cpp
     int.cpp
     internet.cpp
@@ -159,6 +158,7 @@ add_executable(game WIN32
     pk.cpp
     pkpipe.cpp
     pkstraw.cpp
+    port_layout_check.cpp
     power.cpp
     profile.cpp
     queue.cpp

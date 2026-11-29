@@ -66,4 +66,14 @@
 #define TRUE_FALSE_DEFINED
 #endif
 
+/*
+ * Structure packing. The game and the VQA player were built with Watcom's
+ * /zp1 (EA's Remastered build used /Zp1 for all of this code too): file
+ * headers, save data and network packets are read and written as raw
+ * structures. System headers are parsed first, at their normal layout; all
+ * project code that follows is packed to 1 byte.
+ */
+#include "port_syshdrs.h"
+#pragma pack(1)
+
 #endif
