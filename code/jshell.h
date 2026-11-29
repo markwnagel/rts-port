@@ -149,8 +149,8 @@ template<class T> inline T min(T value1, T value2)
 	}
 	return(value2);
 }
-int min(int, int);
-long min(long, long);
+// int min(int, int);	// modified version: Watcom-style template instantiation request
+// long min(long, long);	// modified version: Watcom-style template instantiation request
 
 template<class T> inline T max(T value1, T value2)
 {
@@ -159,8 +159,8 @@ template<class T> inline T max(T value1, T value2)
 	}
 	return(value2);
 }
-int max(int, int);
-long max(long, long);
+// int max(int, int);	// modified version: Watcom-style template instantiation request
+// long max(long, long);	// modified version: Watcom-style template instantiation request
 #endif
 
 template<class T> inline void swap(T &value1, T &value2)
@@ -169,8 +169,8 @@ template<class T> inline void swap(T &value1, T &value2)
 	value1 = value2;
 	value2 = temp;
 }
-int swap(int, int);
-long swap(long, long);
+// int swap(int, int);	// modified version: Watcom-style template instantiation request
+// long swap(long, long);	// modified version: Watcom-style template instantiation request
 
 template<class T> inline
 T Bound(T original, T minval, T maxval)
@@ -179,9 +179,9 @@ T Bound(T original, T minval, T maxval)
 	if (original > maxval) return(maxval);
 	return(original);
 };
-int Bound(signed int, signed int, signed int);
-unsigned Bound(unsigned, unsigned, unsigned);
-long Bound(long, long, long);
+// int Bound(signed int, signed int, signed int);	// modified version: Watcom-style template instantiation request
+// unsigned Bound(unsigned, unsigned, unsigned);	// modified version: Watcom-style template instantiation request
+// long Bound(long, long, long);	// modified version: Watcom-style template instantiation request
 
 template<class T>
 T _rotl(T X, int n)
@@ -202,9 +202,9 @@ T _rotl(T X, int n)
 **	The shape flags are likely to be "or"ed together and other such bitwise
 **	manipulations. These instatiated operator templates allow this.
 */
-inline ShapeFlags_Type operator |(ShapeFlags_Type, ShapeFlags_Type);
-inline ShapeFlags_Type operator &(ShapeFlags_Type, ShapeFlags_Type);
-inline ShapeFlags_Type operator ~(ShapeFlags_Type);
+// inline ShapeFlags_Type operator |(ShapeFlags_Type, ShapeFlags_Type);	// modified version: Watcom-style template instantiation request
+// inline ShapeFlags_Type operator &(ShapeFlags_Type, ShapeFlags_Type);	// modified version: Watcom-style template instantiation request
+// inline ShapeFlags_Type operator ~(ShapeFlags_Type);	// modified version: Watcom-style template instantiation request
 
 
 void Set_Bit(void * array, int bit, int value);

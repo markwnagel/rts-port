@@ -100,8 +100,8 @@ class EditClass : public ControlClass
 		int IsReadOnly;
 };
 
-inline EditClass::EditStyle operator |(EditClass::EditStyle, EditClass::EditStyle);
-inline EditClass::EditStyle operator &(EditClass::EditStyle, EditClass::EditStyle);
-inline EditClass::EditStyle operator ~(EditClass::EditStyle);
+// inline EditClass::EditStyle operator |(EditClass::EditStyle, EditClass::EditStyle);	// modified version: Watcom-style template instantiation request
+// inline EditClass::EditStyle operator &(EditClass::EditStyle, EditClass::EditStyle);	// modified version: Watcom-style template instantiation request
+// inline EditClass::EditStyle operator ~(EditClass::EditStyle);	// modified version: Watcom-style template instantiation request
 
 #endif

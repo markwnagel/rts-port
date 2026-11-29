@@ -889,7 +889,7 @@ typedef enum ThemeType {
 	THEME_FIRST=0
 } ThemeType;
 
-inline ThemeType operator++(ThemeType &, int);
+// inline ThemeType operator++(ThemeType &, int);	// modified version: Watcom-style template instantiation request
 
 
 /**********************************************************************
@@ -913,9 +913,9 @@ typedef enum ThreatType {
 	THREAT_FACTORIES=0x1000,	// Consider factories a greater target?
 	THREAT_BASE_DEFENSE=0x2000	// Consider base defense buildings a greater target?
 } ThreatType;
-inline ThreatType operator |(ThreatType, ThreatType);
-inline ThreatType operator &(ThreatType, ThreatType);
-inline ThreatType operator ~(ThreatType);
+// inline ThreatType operator |(ThreatType, ThreatType);	// modified version: Watcom-style template instantiation request
+// inline ThreatType operator &(ThreatType, ThreatType);	// modified version: Watcom-style template instantiation request
+// inline ThreatType operator ~(ThreatType);	// modified version: Watcom-style template instantiation request
 
 #define THREAT_GROUND	(THREAT_VEHICLES|THREAT_BUILDINGS|THREAT_INFANTRY)
 
@@ -1159,7 +1159,7 @@ typedef enum HousesType {
 	HOUSE_FIRST=0
 } HousesType;
 
-inline HousesType operator++(HousesType &, int);
+// inline HousesType operator++(HousesType &, int);	// modified version: Watcom-style template instantiation request
 
 #define	HOUSEF_ALLIES	(HOUSEF_ENGLAND|HOUSEF_SPAIN|HOUSEF_GREECE|HOUSEF_GERMANY|HOUSEF_FRANCE|HOUSEF_TURKEY|HOUSEF_GOOD)
 #define	HOUSEF_SOVIET	(HOUSEF_USSR|HOUSEF_UKRAINE|HOUSEF_BAD)
@@ -1236,7 +1236,7 @@ typedef enum ScenarioPlayerEnum
 	SCEN_PLAYER_FIRST = 0
 } ScenarioPlayerType;
 
-inline ScenarioPlayerType operator++(ScenarioPlayerType &, int);
+// inline ScenarioPlayerType operator++(ScenarioPlayerType &, int);	// modified version: Watcom-style template instantiation request
 
 
 /**********************************************************************
@@ -1251,7 +1251,7 @@ typedef enum ScenarioDirEnum
 	SCEN_DIR_FIRST = 0
 } ScenarioDirType;
 
-inline ScenarioDirType operator++(ScenarioDirType &, int);
+// inline ScenarioDirType operator++(ScenarioDirType &, int);	// modified version: Watcom-style template instantiation request
 
 
 /**********************************************************************
@@ -1269,7 +1269,7 @@ typedef enum ScenarioVarEnum
 	SCEN_VAR_FIRST = 0
 } ScenarioVarType;
 
-inline ScenarioVarType operator++(ScenarioVarType &, int);
+// inline ScenarioVarType operator++(ScenarioVarType &, int);	// modified version: Watcom-style template instantiation request
 
 
 /**********************************************************************
@@ -1288,7 +1288,7 @@ typedef enum LayerType {
 	LAYER_FIRST=0
 } LayerType;
 
-inline LayerType operator++(LayerType &, int);
+// inline LayerType operator++(LayerType &, int);	// modified version: Watcom-style template instantiation request
 
 
 /**********************************************************************
@@ -1321,7 +1321,7 @@ typedef enum BulletType {
 	BULLET_FIRST=0
 } BulletType;
 
-inline BulletType operator++(BulletType &, int);
+// inline BulletType operator++(BulletType &, int);	// modified version: Watcom-style template instantiation request
 
 
 /**********************************************************************
@@ -1437,7 +1437,7 @@ typedef enum StructType {
 	STRUCT_FIRST=0
 } StructType;
 
-inline StructType operator++(StructType &, int);
+// inline StructType operator++(StructType &, int);	// modified version: Watcom-style template instantiation request
 
 #define	STRUCTF_NONE				0L
 #define	STRUCTF_ADVANCED_TECH	(1L << STRUCT_ADVANCED_TECH)
@@ -1511,7 +1511,7 @@ typedef enum OverlayType {
 	OVERLAY_FIRST=0
 } OverlayType;
 
-inline OverlayType operator++(OverlayType &, int);
+// inline OverlayType operator++(OverlayType &, int);	// modified version: Watcom-style template instantiation request
 
 
 /**********************************************************************
@@ -1562,7 +1562,7 @@ typedef enum InfantryType{
 
 #define INFANTRYF_DOG	(1L << INFANTRY_DOG)
 
-inline InfantryType operator++(InfantryType &, int);
+// inline InfantryType operator++(InfantryType &, int);	// modified version: Watcom-style template instantiation request
 
 
 /**********************************************************************
@@ -1611,7 +1611,7 @@ typedef enum UnitType{
 #endif
 } UnitType;
 
-inline UnitType operator++(UnitType &, int);
+// inline UnitType operator++(UnitType &, int);	// modified version: Watcom-style template instantiation request
 
 #define	UNITF_HTANK			(1L<<UNIT_HTANK)
 #define	UNITF_MTANK			(1L<<UNIT_MTANK)
@@ -1653,7 +1653,7 @@ typedef enum VesselType{
 #endif
 } VesselType;
 
-inline VesselType operator++(VesselType &, int);
+// inline VesselType operator++(VesselType &, int);	// modified version: Watcom-style template instantiation request
 
 #define	VESSELF_SS			(1L<<VESSEL_SS)
 #define	VESSELF_DD			(1L<<VESSEL_DD)
@@ -1688,7 +1688,7 @@ typedef enum AircraftType {
 #define	AIRCRAFTF_LONGBOW		(1L << AIRCRAFT_LONGBOW)
 #define	AIRCRAFTF_HIND			(1L << AIRCRAFT_HIND)
 
-inline AircraftType operator++(AircraftType &, int);
+// inline AircraftType operator++(AircraftType &, int);	// modified version: Watcom-style template instantiation request
 
 
 /**********************************************************************
@@ -2112,7 +2112,7 @@ typedef enum TemplateType {
 	TEMPLATE_FIRST=0
 } TemplateType;
 
-inline TemplateType operator++(TemplateType &, int);
+// inline TemplateType operator++(TemplateType &, int);	// modified version: Watcom-style template instantiation request
 
 
 /**********************************************************************
@@ -2165,7 +2165,7 @@ typedef enum TerrainType {
 	TERRAIN_FIRST=0
 } TerrainType;
 
-inline TerrainType operator++(TerrainType &, int);
+// inline TerrainType operator++(TerrainType &, int);	// modified version: Watcom-style template instantiation request
 
 
 /**********************************************************************
@@ -2195,7 +2195,7 @@ typedef enum SmudgeType {
 	SMUDGE_FIRST=0
 } SmudgeType;
 
-inline SmudgeType operator++(SmudgeType &, int);
+// inline SmudgeType operator++(SmudgeType &, int);	// modified version: Watcom-style template instantiation request
 
 
 /**********************************************************************
@@ -2294,7 +2294,7 @@ typedef enum AnimType {
 } AnimType;
 
 
-inline AnimType operator++(AnimType &, int);
+// inline AnimType operator++(AnimType &, int);	// modified version: Watcom-style template instantiation request
 
 
 /****************************************************************************
@@ -2329,7 +2329,7 @@ typedef enum DoType {
 	DO_FIRST=0
 } DoType;
 
-inline DoType operator++(DoType &, int);
+// inline DoType operator++(DoType &, int);	// modified version: Watcom-style template instantiation request
 
 /*
 **	This structure is associated with each maneuver type. It tells whether the
@@ -2814,9 +2814,9 @@ typedef enum TextPrintType {
 	TPF_USE_GRAD_PAL	=0x4000		// Use a gradient palette based on fore color
 } TextPrintType;
 
-inline TextPrintType operator |(TextPrintType, TextPrintType);
-inline TextPrintType operator &(TextPrintType, TextPrintType);
-inline TextPrintType operator ~(TextPrintType);
+// inline TextPrintType operator |(TextPrintType, TextPrintType);	// modified version: Watcom-style template instantiation request
+// inline TextPrintType operator &(TextPrintType, TextPrintType);	// modified version: Watcom-style template instantiation request
+// inline TextPrintType operator ~(TextPrintType);	// modified version: Watcom-style template instantiation request
 
 // Standard button text print flags.
 #define TPF_BUTTON	(TPF_CENTER|TPF_6PT_GRAD|TPF_NOSHADOW)
@@ -2882,7 +2882,7 @@ typedef enum TheaterType {
 	THEATER_FIRST=0
 } TheaterType;
 
-inline TheaterType operator++(TheaterType &, int);
+// inline TheaterType operator++(TheaterType &, int);	// modified version: Watcom-style template instantiation request
 
 #define	THEATERF_TEMPERATE		(1<<THEATER_TEMPERATE)
 #define	THEATERF_SNOW				(1<<THEATER_SNOW)
@@ -2915,7 +2915,7 @@ typedef enum BSizeType {
 	BSIZE_COUNT
 } BSizeType;
 
-inline BSizeType operator++(BSizeType &, int);
+// inline BSizeType operator++(BSizeType &, int);	// modified version: Watcom-style template instantiation request
 
 
 /**********************************************************************
@@ -2970,7 +2970,7 @@ typedef enum FacingType {
 	FACING_FIRST=0
 } FacingType;
 
-inline FacingType operator++(FacingType &, int);
+// inline FacingType operator++(FacingType &, int);	// modified version: Watcom-style template instantiation request
 inline FacingType operator + (FacingType f1, FacingType f2)
 {
 	return (FacingType)(((int)f1 + (int)f2) & 0x07);

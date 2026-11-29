@@ -203,9 +203,9 @@ class DriveClass : public FootClass
 		static TrackType const Track1[24];
 };
 
-inline DriveClass::TrackControlType operator |(DriveClass::TrackControlType, DriveClass::TrackControlType);
-inline DriveClass::TrackControlType operator &(DriveClass::TrackControlType, DriveClass::TrackControlType);
-inline DriveClass::TrackControlType operator ~(DriveClass::TrackControlType);
+// inline DriveClass::TrackControlType operator |(DriveClass::TrackControlType, DriveClass::TrackControlType);	// modified version: Watcom-style template instantiation request
+// inline DriveClass::TrackControlType operator &(DriveClass::TrackControlType, DriveClass::TrackControlType);	// modified version: Watcom-style template instantiation request
+// inline DriveClass::TrackControlType operator ~(DriveClass::TrackControlType);	// modified version: Watcom-style template instantiation request
 
 
 #endif

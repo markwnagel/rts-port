@@ -578,3 +578,9 @@ assert(1);//BG
 	return(false);
 }
 
+/*
+** Modified version: explicit instantiations. Watcom instantiated these
+** template bodies for the types named in function.h; standard C++ needs
+** them requested here, where the bodies are visible.
+*/
+template class MixFileClass<CCFileClass>;

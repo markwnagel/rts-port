@@ -46,9 +46,9 @@ typedef enum MemoryFlagType {
 	MEM_EMS    = 0x0080,		// EMS memory (not implemented).
 	MEM_X      = 0x8000		// Here to force this enum to be unsigned sized.
 } MemoryFlagType;
-MemoryFlagType operator |(MemoryFlagType, MemoryFlagType);
-MemoryFlagType operator &(MemoryFlagType, MemoryFlagType);
-MemoryFlagType operator ~(MemoryFlagType);
+// MemoryFlagType operator |(MemoryFlagType, MemoryFlagType);	// modified version: Watcom-style template instantiation request
+// MemoryFlagType operator &(MemoryFlagType, MemoryFlagType);	// modified version: Watcom-style template instantiation request
+// MemoryFlagType operator ~(MemoryFlagType);	// modified version: Watcom-style template instantiation request
 
 
 /* Prototypes for functions defined in this file */
