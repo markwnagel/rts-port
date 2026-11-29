@@ -128,6 +128,43 @@ Expect runtime issues in the first Windows runs. The likely ones:
 * DirectDraw and DirectSound behaviour on current Windows (the Remastered and
   community ports have dealt with this before).
 
+## SDL2 port (in progress)
+
+Goal: run in the browser (WebAssembly via Emscripten), with Linux and macOS
+builds along the way. WebAssembly is 32-bit, which suits this code; the native
+test target is 32-bit Linux (`cmake/linux-i686.cmake`), because 64-bit Linux
+has 8-byte `long`s, which would break the file formats.
+
+The operating-system interface lives in `platform/include/platform.h`, with
+an SDL2 implementation in `platform/sdl2/`:
+
+* **Video:** an 8-bit framebuffer owned by the platform, a 6-bit VGA palette,
+  and `Platform_Present()`, which converts and scales (aspect kept, nearest
+  neighbour).
+* **Input:** `Platform_Pump()` reports keys as Windows virtual-key codes, which
+  the game's keyboard code already uses, plus mouse moves and buttons in game
+  screen coordinates. It is meant to replace the Windows message pumps
+  (`code/key.cpp`, `code/keyboard.cpp`, `code/winstub.cpp`), and presents the
+  framebuffer about 60 times a second.
+* **Time:** read on demand (`Platform_Ticks_60Hz()` is the game's tick rate).
+  There is no timer thread, since browsers have none to give.
+* **Audio:** an SDL audio callback.
+* **Files:** case-insensitive lookup with `\` accepted, for paths like
+  `"MAIN.MIX"` on case-sensitive file systems.
+
+`tests/platform_selftest.cpp` checks all of this headless (SDL's dummy video
+and audio drivers), drawing through the ported library routines and reading
+the presented pixels back. Steps still to do:
+
+1. A minimal Windows-types shim, so `win32lib` compiles on Linux, with
+   DirectDraw, DirectSound, the keyboard code and the timers replaced by
+   platform calls.
+2. The game's startup and message loop on the platform layer. Westwood
+   Online, DDE, MCI/MPEG movies, modem and network play are left out of that
+   build.
+3. The Emscripten target and a loader page that fetches the game's `.MIX`
+   files from a URL you control (kept private; see the README).
+
 ## Roadmap
 
 1. **Run it on Windows** with real game data and fix what breaks.

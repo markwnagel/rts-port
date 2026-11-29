@@ -24,7 +24,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Install SDL2
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev
       - name: Build tests
         run: cmake -S tests -B build-tests && cmake --build build-tests
       - name: Run tests
-        run: ./build-tests/test_ports
+        run: ./build-tests/test_ports && ./build-tests/platform_selftest
