@@ -29,7 +29,13 @@ jobs:
         run: |
           sudo dpkg --add-architecture i386
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build gcc-multilib g++-multilib libsdl2-dev:i386
+          sudo apt-get install -y cmake ninja-build gcc-multilib g++-multilib
+          # The runner's preinstalled 64-bit GLib dev packages can conflict with
+          # the 32-bit ones libsdl2-dev:i386 needs; remove them and retry if so.
+          sudo apt-get install -y libsdl2-dev:i386 || {
+            sudo apt-get remove -y libglib2.0-dev libglib2.0-dev-bin
+            sudo apt-get install -y libsdl2-dev:i386
+          }
       - name: Configure
         run: cmake -S . -B build-sdl -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/linux-i686.cmake
       - name: Build
