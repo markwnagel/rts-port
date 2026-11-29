@@ -535,7 +535,15 @@ assert(filename != NULL);//BG
 	/*
 	**	Create the key block that will be used to binary search for the file.
 	*/
-	long crc = Calculate_CRC(strupr((char *)filename), strlen(filename));
+	/*
+	**	Modified version: the original upper-cased the caller's string in place,
+	**	which is usually a string literal (read-only on modern systems).
+	*/
+	char upper[_MAX_PATH];
+	strncpy(upper, filename, sizeof(upper) - 1);
+	upper[sizeof(upper) - 1] = '\0';
+	strupr(upper);
+	long crc = Calculate_CRC(upper, strlen(upper));
 	SubBlock key;
 	key.CRC = crc;
 

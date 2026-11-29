@@ -673,8 +673,13 @@ int main(int argc, char * argv[])
 			Sound_End();
 #endif	//WIN32
 		} else {
+#ifdef PORT_SDL2
+			/* Modified version: there is no console to print to. */
+			MessageBox(NULL, TEXT_SETUP_FIRST, TEXT_SHORT_TITLE, MB_OK);
+#else
 			puts(TEXT_SETUP_FIRST);
 			Keyboard->Get();
+#endif
 		}
 
 #ifdef WIN32

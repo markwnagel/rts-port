@@ -46,6 +46,9 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "function.h"
+#ifndef GAME_VERSION
+#define GAME_VERSION	0x00030003	// modified version: from rawolapi.h, for builds without Westwood Online
+#endif
 
 #ifdef FIXIT_VERSION_3
 #include "rawolapi.h"		//	For version number.

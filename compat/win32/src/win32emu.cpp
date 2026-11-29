@@ -125,7 +125,8 @@ HANDLE WINAPI GetCurrentThread(void) { return (HANDLE)(LONG_PTR)-2; }
 DWORD WINAPI GetCurrentThreadId(void) { return 1; }
 BOOL WINAPI SetThreadPriority(HANDLE, int) { return TRUE; }
 BOOL WINAPI SetPriorityClass(HANDLE, DWORD) { return TRUE; }
-BOOL WINAPI CloseHandle(HANDLE) { return TRUE; }
+bool Emu_Close_Handle(HANDLE h);	// win32emu_file.cpp
+BOOL WINAPI CloseHandle(HANDLE h) { Emu_Close_Handle(h); return TRUE; }
 BOOL WINAPI DuplicateHandle(HANDLE, HANDLE src, HANDLE, LPHANDLE dst, DWORD, BOOL, DWORD) { if (dst) *dst = src; return TRUE; }
 UINT WINAPI GetDriveType(LPCSTR root)
 {

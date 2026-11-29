@@ -18,7 +18,7 @@
 
 //	New character strings for wolapi integration.
 
-#ifdef WOLAPI_INTEGRATION
+#if defined(WOLAPI_INTEGRATION) || defined(PORT_SDL2)	// modified version: some strings are used without Westwood Online
 #include "function.h"
 #include "wolstrng.h"
 

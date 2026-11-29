@@ -132,7 +132,13 @@
 // Define DVD to turn on RADVD additions/changes - Denzil
 #ifdef DVD
 //#define INTERNET_OFF
+#ifdef PORT_SDL2
+/* Modified version: SDL2 builds have no internet play and no MPEG movie DLL
+** (VQA movies are used instead). */
+#define INTERNET_OFF
+#else
 #define MPEGMOVIE
+#endif
 //#define MCIMPEG
 #endif
 

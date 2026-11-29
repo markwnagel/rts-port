@@ -196,11 +196,39 @@ emulation: `Set_Video_Mode`, a `GraphicBufferClass` on the primary surface,
 drawing and blits, palettes, timers, the tick counter in a busy-wait loop, and
 DirectSound playback (22 checks; run in CI).
 
+### The game on SDL2
+
+The game builds and links as a 32-bit Linux program (`build-sdl/code/game`)
+and runs the original start-up (`WinMain` in `startup.cpp`, called from
+`code/sdl_main.cpp`) on the emulation:
+
+* **Windows and messages** (`compat/win32/src/win32emu_ui.cpp`): one window.
+  Platform input becomes the Windows messages the game's window procedure
+  handles (`WM_KEYDOWN`, `WM_LBUTTONDOWN`, `WM_ACTIVATEAPP`, ...) with the same
+  parameter encodings, and `PeekMessage`/`GetMessage`/`DispatchMessage` work as
+  on Windows, so the game's input code is unchanged. Showing the window
+  activates it, as on Windows. Keys are translated with a US layout.
+* **Files** (`win32emu_file.cpp`): `CreateFile` and friends over POSIX, finding
+  existing files case-insensitively.
+* **Left out**: Westwood Online (`WOLAPI_INTEGRATION` is not defined), DDE,
+  TCP/IP and IPX play, modem play, and MPEG movies. The original's own
+  `INTERNET_OFF` switch removes internet play from the menus; `MPEGMOVIE` is
+  off, so movies use VQA. `code/sdl_stubs.cpp` stands in for the left-out code,
+  reporting each feature as unavailable. Code that used Westwood Online
+  without checking for it now does.
+* **Fixes found by running it**: `MixFileClass::Offset` upper-cased the
+  caller's file name in place, usually a string literal (read-only on modern
+  systems). Without data files the game now says which files it needs instead
+  of crashing, and without `REDALERT.INI` it shows the "run SETUP" message in a
+  box instead of waiting for a key at a console that does not exist.
+
+CI runs the whole start-up headless with no data and checks that it stops
+with the "data files were not found" message. Running with real data has not
+been possible here yet.
+
 ### Steps still to do
 
-1. The game's startup and message loop on the platform layer. Westwood
-   Online, DDE, MCI/MPEG movies, modem and network play are left out of that
-   build.
+1. Run with real game data and fix what breaks.
 2. The Emscripten target and a loader page that fetches the game's `.MIX`
    files from a URL you control (kept private; see the README).
 

@@ -68,6 +68,12 @@
 #include <dsound.h>
 /* The library defines its own random(), unrelated to POSIX random(). */
 #define random Port_WW_random
+/* glibc always defines these byte-order constants; the game reads
+ * BIG_ENDIAN as "this machine is big-endian". */
+#undef BIG_ENDIAN
+#undef LITTLE_ENDIAN
+#undef PDP_ENDIAN
+#undef BYTE_ORDER
 #endif
 
 #ifdef __cplusplus

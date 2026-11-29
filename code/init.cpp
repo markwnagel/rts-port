@@ -1439,11 +1439,13 @@ bool Select_Game(bool fade)
 //			debugprint( "Non Internet game: NewUnitsEnabled = %i\n", NewUnitsEnabled );
 			break;
 		case GAME_INTERNET:
+#ifdef WOLAPI_INTEGRATION	// modified version
 			if( !pWolapi )
 			{
 //				debugprint( "pWolapi is null on internet game!" );
 				Fatal( "pWolapi is null on internet game!" );
 			}
+#endif
 			//if( pWolapi->bEnableNewAftermathUnits )
 			if( bAftermathMultiplayer )
 				NewUnitsEnabled = true;
@@ -3208,6 +3210,20 @@ static void Bootstrap(void)
 	/*
 	**	Default palette initialization.
 	*/
+#ifdef PORT_SDL2
+	/*
+	** Modified version: without its data the original crashed here (and
+	** earlier on Windows it would have asked for the CD). Say what is missing.
+	*/
+	if (MFCD::Retrieve("TEMPERAT.PAL") == NULL) {
+		MessageBox(NULL, "The game's data files were not found.\n\n"
+			"Copy REDALERT.MIX and MAIN.MIX (plus EXPAND.MIX, EXPAND2.MIX, HIRES1.MIX "
+			"and LORES1.MIX if you have the expansions) from your copy of the game "
+			"into the folder you start the game from.", TEXT_SHORT_TITLE, MB_OK);
+		Prog_End();
+		exit(EXIT_FAILURE);
+	}
+#endif
 	memmove((unsigned char *)&GamePalette[0], (void *)MFCD::Retrieve("TEMPERAT.PAL"), 768L);
 	WhitePalette[0] = BlackPalette[0];
 //	GamePalette.Set();

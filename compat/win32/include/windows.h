@@ -308,6 +308,10 @@ void _makepath(char *path, const char *drive, const char *dir, const char *fname
 }
 #endif
 
+/* Watcom/MSVC rotate intrinsics (32-bit). */
+static inline unsigned long _lrotl(unsigned long v, int n) { n &= 31; return n ? ((v << n) | (v >> (32 - n))) & 0xFFFFFFFFul : v; }
+static inline unsigned long _lrotr(unsigned long v, int n) { n &= 31; return n ? ((v >> n) | (v << (32 - n))) & 0xFFFFFFFFul : v; }
+
 #define stricmp strcasecmp
 #define strcmpi strcasecmp
 #define _stricmp strcasecmp
@@ -328,6 +332,270 @@ void _makepath(char *path, const char *drive, const char *dir, const char *fname
 #define CopyMemory(d, s, n) memcpy((d), (s), (n))
 #define MoveMemory(d, s, n) memmove((d), (s), (n))
 #define FillMemory(d, n, c) memset((d), (c), (n))
+
+
+/* --- Windows and messages (win32emu_ui.cpp) ------------------------------ */
+
+typedef LRESULT (CALLBACK *WNDPROC)(HWND, UINT, WPARAM, LPARAM);
+typedef BOOL (CALLBACK *DLGPROC)(HWND, UINT, WPARAM, LPARAM);
+typedef struct tagWNDCLASS {
+	UINT style; WNDPROC lpfnWndProc; int cbClsExtra, cbWndExtra; HINSTANCE hInstance;
+	HICON hIcon; HCURSOR hCursor; HBRUSH hbrBackground; LPCSTR lpszMenuName, lpszClassName;
+} WNDCLASS, *LPWNDCLASS;
+typedef WNDCLASS WNDCLASSA;
+#define MAKEINTRESOURCE(i) ((LPSTR)(ULONG_PTR)((WORD)(i)))
+#define IDI_APPLICATION MAKEINTRESOURCE(32512)
+#define IDC_ARROW MAKEINTRESOURCE(32512)
+
+#define WM_NULL 0x0000
+#define WM_CREATE 0x0001
+#define WM_DESTROY 0x0002
+#define WM_MOVE 0x0003
+#define WM_SIZE 0x0005
+#define WM_ACTIVATE 0x0006
+#define WM_SETFOCUS 0x0007
+#define WM_KILLFOCUS 0x0008
+#define WM_PAINT 0x000F
+#define WM_CLOSE 0x0010
+#define WM_QUIT 0x0012
+#define WM_ERASEBKGND 0x0014
+#define WM_ACTIVATEAPP 0x001C
+#define WM_SETCURSOR 0x0020
+#define WM_KEYFIRST 0x0100
+#define WM_KEYDOWN 0x0100
+#define WM_KEYUP 0x0101
+#define WM_CHAR 0x0102
+#define WM_SYSKEYDOWN 0x0104
+#define WM_SYSKEYUP 0x0105
+#define WM_SYSCHAR 0x0106
+#define WM_KEYLAST 0x0108
+#define WM_COMMAND 0x0111
+#define WM_SYSCOMMAND 0x0112
+#define WM_TIMER 0x0113
+#define WM_MOUSEFIRST 0x0200
+#define WM_MOUSEMOVE 0x0200
+#define WM_LBUTTONDOWN 0x0201
+#define WM_LBUTTONUP 0x0202
+#define WM_LBUTTONDBLCLK 0x0203
+#define WM_RBUTTONDOWN 0x0204
+#define WM_RBUTTONUP 0x0205
+#define WM_RBUTTONDBLCLK 0x0206
+#define WM_MBUTTONDOWN 0x0207
+#define WM_MBUTTONUP 0x0208
+#define WM_MBUTTONDBLCLK 0x0209
+#define WM_MOUSELAST 0x0209
+#define WM_USER 0x0400
+#define WA_INACTIVE 0
+#define WA_ACTIVE 1
+#define SC_SIZE 0xF000
+#define SC_MOVE 0xF010
+#define SC_MINIMIZE 0xF020
+#define SC_MAXIMIZE 0xF030
+#define SC_CLOSE 0xF060
+#define SC_KEYMENU 0xF100
+#define SC_SCREENSAVE 0xF140
+#define MK_LBUTTON 0x0001
+#define MK_RBUTTON 0x0002
+#define MK_SHIFT 0x0004
+#define MK_CONTROL 0x0008
+#define MK_MBUTTON 0x0010
+#define PM_NOREMOVE 0x0000
+#define PM_REMOVE 0x0001
+#define PM_NOYIELD 0x0002
+#define SW_HIDE 0
+#define SW_SHOWNORMAL 1
+#define SW_SHOW 5
+#define SW_RESTORE 9
+#define SW_SHOWMAXIMIZED 3
+#define SW_MINIMIZE 6
+#define CS_VREDRAW 0x0001
+#define CS_HREDRAW 0x0002
+#define CS_OWNDC 0x0020
+#define WS_POPUP 0x80000000L
+#define WS_VISIBLE 0x10000000L
+#define WS_OVERLAPPEDWINDOW 0x00CF0000L
+#define WS_EX_TOPMOST 0x00000008L
+#define WS_EX_APPWINDOW 0x00040000L
+#define SM_CXSCREEN 0
+#define SM_CYSCREEN 1
+#define SEM_FAILCRITICALERRORS 0x0001
+#define SEM_NOGPFAULTERRORBOX 0x0002
+#define SEM_NOOPENFILEERRORBOX 0x8000
+#define BLACK_BRUSH 4
+#define VK_LBUTTON 0x01
+#define VK_RBUTTON 0x02
+#define VK_MBUTTON 0x04
+#define VK_BACK 0x08
+#define VK_TAB 0x09
+#define VK_RETURN 0x0D
+#define VK_SHIFT 0x10
+#define VK_CONTROL 0x11
+#define VK_MENU 0x12
+#define VK_PAUSE 0x13
+#define VK_CAPITAL 0x14
+#define VK_ESCAPE 0x1B
+#define VK_SPACE 0x20
+#define VK_PRIOR 0x21
+#define VK_NEXT 0x22
+#define VK_END 0x23
+#define VK_HOME 0x24
+#define VK_LEFT 0x25
+#define VK_UP 0x26
+#define VK_RIGHT 0x27
+#define VK_DOWN 0x28
+#define VK_SELECT 0x29
+#define VK_PRINT 0x2A
+#define VK_EXECUTE 0x2B
+#define VK_SNAPSHOT 0x2C
+#define VK_INSERT 0x2D
+#define VK_DELETE 0x2E
+#define VK_HELP 0x2F
+#define VK_NUMPAD0 0x60
+#define VK_NUMPAD1 0x61
+#define VK_NUMPAD2 0x62
+#define VK_NUMPAD3 0x63
+#define VK_NUMPAD4 0x64
+#define VK_NUMPAD5 0x65
+#define VK_NUMPAD6 0x66
+#define VK_NUMPAD7 0x67
+#define VK_NUMPAD8 0x68
+#define VK_NUMPAD9 0x69
+#define VK_MULTIPLY 0x6A
+#define VK_ADD 0x6B
+#define VK_SEPARATOR 0x6C
+#define VK_SUBTRACT 0x6D
+#define VK_DECIMAL 0x6E
+#define VK_DIVIDE 0x6F
+#define VK_F1 0x70
+#define VK_F2 0x71
+#define VK_F3 0x72
+#define VK_F4 0x73
+#define VK_F5 0x74
+#define VK_F6 0x75
+#define VK_F7 0x76
+#define VK_F8 0x77
+#define VK_F9 0x78
+#define VK_F10 0x79
+#define VK_F11 0x7A
+#define VK_F12 0x7B
+#define VK_NUMLOCK 0x90
+#define VK_SCROLL 0x91
+#define VK_LSHIFT 0xA0
+#define VK_RSHIFT 0xA1
+#define VK_LCONTROL 0xA2
+#define VK_RCONTROL 0xA3
+#define VK_LMENU 0xA4
+#define VK_RMENU 0xA5
+
+/* DDE handles (the DDE code itself is not in these builds). */
+PORT_DECLARE_HANDLE(HSZ);
+PORT_DECLARE_HANDLE(HCONV);
+PORT_DECLARE_HANDLE(HDDEDATA);
+
+/* --- Files (win32emu_file.cpp) ------------------------------------------- */
+
+#define GENERIC_READ 0x80000000ul
+#define GENERIC_WRITE 0x40000000ul
+#define FILE_SHARE_READ 0x00000001
+#define FILE_SHARE_WRITE 0x00000002
+#define CREATE_NEW 1
+#define CREATE_ALWAYS 2
+#define OPEN_EXISTING 3
+#define OPEN_ALWAYS 4
+#define TRUNCATE_EXISTING 5
+#define FILE_ATTRIBUTE_READONLY 0x00000001
+#define FILE_ATTRIBUTE_HIDDEN 0x00000002
+#define FILE_ATTRIBUTE_SYSTEM 0x00000004
+#define FILE_ATTRIBUTE_DIRECTORY 0x00000010
+#define FILE_ATTRIBUTE_ARCHIVE 0x00000020
+#define FILE_ATTRIBUTE_NORMAL 0x00000080
+#define FILE_ATTRIBUTE_TEMPORARY 0x00000100
+#define FILE_FLAG_RANDOM_ACCESS 0x10000000
+#define FILE_FLAG_SEQUENTIAL_SCAN 0x08000000
+#define FILE_BEGIN 0
+#define FILE_CURRENT 1
+#define FILE_END 2
+#define INVALID_FILE_SIZE 0xFFFFFFFFul
+#define ERROR_ACCESS_DENIED 5L
+#define ERROR_INVALID_HANDLE 6L
+#define ERROR_HANDLE_EOF 38L
+typedef struct _WIN32_FIND_DATA {
+	DWORD dwFileAttributes;
+	FILETIME ftCreationTime, ftLastAccessTime, ftLastWriteTime;
+	DWORD nFileSizeHigh, nFileSizeLow, dwReserved0, dwReserved1;
+	CHAR cFileName[MAX_PATH];
+	CHAR cAlternateFileName[14];
+} WIN32_FIND_DATA, *LPWIN32_FIND_DATA, WIN32_FIND_DATAA;
+typedef struct _BY_HANDLE_FILE_INFORMATION {
+	DWORD dwFileAttributes;
+	FILETIME ftCreationTime, ftLastAccessTime, ftLastWriteTime;
+	DWORD dwVolumeSerialNumber, nFileSizeHigh, nFileSizeLow, nNumberOfLinks, nFileIndexHigh, nFileIndexLow;
+} BY_HANDLE_FILE_INFORMATION, *LPBY_HANDLE_FILE_INFORMATION;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+ATOM    WINAPI RegisterClass(const WNDCLASS *wc);
+HWND    WINAPI CreateWindowEx(DWORD ex_style, LPCSTR cls, LPCSTR title, DWORD style, int x, int y, int w, int h, HWND parent, HMENU menu, HINSTANCE instance, LPVOID param);
+LRESULT WINAPI DefWindowProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam);
+BOOL    WINAPI ShowWindow(HWND hwnd, int show);
+BOOL    WINAPI UpdateWindow(HWND hwnd);
+HWND    WINAPI SetFocus(HWND hwnd);
+BOOL    WINAPI SetForegroundWindow(HWND hwnd);
+HWND    WINAPI FindWindow(LPCSTR cls, LPCSTR title);
+HICON   WINAPI LoadIcon(HINSTANCE instance, LPCSTR name);
+HCURSOR WINAPI LoadCursor(HINSTANCE instance, LPCSTR name);
+HGDIOBJ WINAPI GetStockObject(int object);
+int     WINAPI GetSystemMetrics(int index);
+UINT    WINAPI RegisterWindowMessage(LPCSTR name);
+BOOL    WINAPI PeekMessage(LPMSG msg, HWND hwnd, UINT min, UINT max, UINT remove);
+BOOL    WINAPI GetMessage(LPMSG msg, HWND hwnd, UINT min, UINT max);
+BOOL    WINAPI TranslateMessage(const MSG *msg);
+LRESULT WINAPI DispatchMessage(const MSG *msg);
+BOOL    WINAPI PostMessage(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam);
+LRESULT WINAPI SendMessage(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam);
+void    WINAPI PostQuitMessage(int code);
+INT_PTR WINAPI DialogBox(HINSTANCE instance, LPCSTR tmpl, HWND parent, DLGPROC proc);
+void    WINAPI ExitProcess(UINT code);
+UINT    WINAPI SetErrorMode(UINT mode);
+DWORD   WINAPI GetVersion(void);
+DWORD   WINAPI GetPriorityClass(HANDLE process);
+DWORD   WINAPI GetModuleFileName(HMODULE module, LPSTR name, DWORD size);
+void    WINAPI GetSystemTime(LPSYSTEMTIME time);
+void    WINAPI GetLocalTime(LPSYSTEMTIME time);
+BOOL    WINAPI GetVolumeInformation(LPCSTR root, LPSTR name, DWORD name_size, LPDWORD serial, LPDWORD max_component, LPDWORD flags, LPSTR fs_name, DWORD fs_size);
+
+/* Serial ports: modem play is not part of these builds. */
+#define SETDTR 5
+#define CLRDTR 6
+static inline BOOL SetCommBreak(HANDLE) { return FALSE; }
+static inline BOOL ClearCommBreak(HANDLE) { return FALSE; }
+static inline BOOL EscapeCommFunction(HANDLE, DWORD) { return FALSE; }
+
+/* Keyboard translation, US layout. */
+UINT    WINAPI MapVirtualKey(UINT code, UINT type);
+int     WINAPI ToAscii(UINT vk, UINT scan, const BYTE *state, LPWORD out, UINT flags);
+SHORT   WINAPI VkKeyScan(CHAR c);
+BOOL    WINAPI GetKeyboardState(PBYTE state);
+
+HANDLE  WINAPI CreateFile(LPCSTR name, DWORD access, DWORD share, LPSECURITY_ATTRIBUTES sa, DWORD disposition, DWORD flags, HANDLE templ);
+BOOL    WINAPI ReadFile(HANDLE file, LPVOID buffer, DWORD bytes, LPDWORD read, LPOVERLAPPED ov);
+BOOL    WINAPI WriteFile(HANDLE file, LPCVOID buffer, DWORD bytes, LPDWORD written, LPOVERLAPPED ov);
+DWORD   WINAPI SetFilePointer(HANDLE file, LONG distance, PLONG high, DWORD method);
+DWORD   WINAPI GetFileSize(HANDLE file, LPDWORD high);
+BOOL    WINAPI GetFileTime(HANDLE file, LPFILETIME created, LPFILETIME accessed, LPFILETIME written);
+BOOL    WINAPI SetFileTime(HANDLE file, const FILETIME *created, const FILETIME *accessed, const FILETIME *written);
+BOOL    WINAPI GetFileInformationByHandle(HANDLE file, LPBY_HANDLE_FILE_INFORMATION info);
+BOOL    WINAPI DeleteFile(LPCSTR name);
+HANDLE  WINAPI FindFirstFile(LPCSTR pattern, LPWIN32_FIND_DATA data);
+BOOL    WINAPI FindNextFile(HANDLE find, LPWIN32_FIND_DATA data);
+BOOL    WINAPI FindClose(HANDLE find);
+BOOL    WINAPI FileTimeToDosDateTime(const FILETIME *ft, LPWORD date, LPWORD time);
+BOOL    WINAPI DosDateTimeToFileTime(WORD date, WORD time, LPFILETIME ft);
+#ifdef __cplusplus
+}
+#endif
+#define RegisterClassA RegisterClass
 
 #define PORT_WIN32EMU_INCLUDED 1
 

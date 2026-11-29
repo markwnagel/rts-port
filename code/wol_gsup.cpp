@@ -3472,6 +3472,9 @@ void WOL_GameSetupDialog::TriggerGameStart( char* szGoMessage )
 }
 
 #endif
+#ifndef WOLAPI_INTEGRATION	// modified version: the rest of this file is also used without Westwood Online
+#include "function.h"
+#endif
 
 //***********************************************************************************************
 bool bSpecialAftermathScenario( const char* szScenarioDescription )

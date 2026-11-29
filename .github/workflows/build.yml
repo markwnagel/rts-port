@@ -42,6 +42,18 @@ jobs:
         run: cmake --build build-sdl
       - name: Test
         run: ./build-sdl/wwlib_sdl_test
+      - name: Start-up smoke test (no game data)
+        # Runs the game's whole start-up headless; with no data files it must
+        # stop with the "data files were not found" message, not crash.
+        run: |
+          mkdir smoke && cd smoke && touch REDALERT.INI
+          set +e
+          SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy timeout -s KILL 60 ../build-sdl/code/game > out.txt 2>&1
+          code=$?
+          set -e
+          cat out.txt
+          test $code -eq 1
+          grep -q "data files were not found" out.txt
 
   tests:
     runs-on: ubuntu-24.04

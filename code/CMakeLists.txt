@@ -252,11 +252,31 @@ add_executable(game WIN32
 # Game headers are found only by #include "..."; the library's identically
 # named headers (mouse.h, defines.h, ...) by #include <...>, as with Watcom.
 target_compile_options(game PRIVATE -iquote ${CMAKE_CURRENT_SOURCE_DIR})
-target_compile_definitions(game PRIVATE PORT_GAME_TU WOLAPI_INTEGRATION WINSOCK_IPX ${GAME_LANGUAGE}=1)
-# Link the GCC and C++ runtimes in, so game.exe needs no MinGW DLLs.
-target_link_options(game PRIVATE -static-libgcc -static-libstdc++ -static)
-target_link_libraries(game PRIVATE wwlib vqa port_compat
+if(PORT_PLATFORM STREQUAL "WIN32")
+  target_compile_definitions(game PRIVATE PORT_GAME_TU WOLAPI_INTEGRATION WINSOCK_IPX ${GAME_LANGUAGE}=1)
+  # Link the GCC and C++ runtimes in, so game.exe needs no MinGW DLLs.
+  target_link_options(game PRIVATE -static-libgcc -static-libstdc++ -static)
+  target_link_libraries(game PRIVATE wwlib vqa port_compat
     ddraw dsound dxguid winmm wsock32 ws2_32 ole32 oleaut32 uuid gdi32 user32)
+else()
+  # SDL2 build: no Westwood Online (WOLAPI_INTEGRATION), DDE, MCI/MPEG movies,
+  # modem or network play. Those sources are left out below.
+  target_compile_definitions(game PRIVATE PORT_GAME_TU ${GAME_LANGUAGE}=1)
+  target_link_libraries(game PRIVATE wwlib vqa port_compat win32emu platform_sdl2)
+  set_target_properties(game PROPERTIES WIN32_EXECUTABLE OFF)
+  get_target_property(GAME_SOURCES game SOURCES)
+  list(REMOVE_ITEM GAME_SOURCES
+    dde.cpp ccdde.cpp                                   # DDE
+    tcpip.cpp internet.cpp wsproto.cpp _wsproto.cpp     # TCP/IP and IPX play
+    wspudp.cpp wspipx.cpp ipx95.cpp
+    mci.cpp mcimovie.cpp mpgset.cpp                     # MCI/MPEG movies
+    dibutil.cpp dibfile.cpp tooltip.cpp cominit.cpp     # Westwood Online helpers, COM
+    port_layout_check.cpp                               # checks the Win32 layouts
+    udpaddr.cpp                                         # UDP address entry (network play)
+  )
+  list(APPEND GAME_SOURCES sdl_main.cpp sdl_stubs.cpp)
+  set_property(TARGET game PROPERTY SOURCES ${GAME_SOURCES})
+endif()
 
 # The original TASM (.asm) sources stay alongside for reference but are not
 # built: the routines this build needs have C++ versions in *_c.cpp files.

@@ -48,10 +48,8 @@ if(PORT_PLATFORM STREQUAL "SDL2")
 endif()
 add_subdirectory(compat)
 add_subdirectory(win32lib)
-if(PORT_PLATFORM STREQUAL "WIN32")
-  add_subdirectory(winvq)
-  add_subdirectory(code)
-endif()
+add_subdirectory(winvq)
+add_subdirectory(code)
 
 if(PORT_PLATFORM STREQUAL "SDL2")
   # The library on the SDL2 platform layer, tested headless.
