@@ -31,22 +31,6 @@ target_link_libraries(vqa PUBLIC port_compat wwlib)	# shares LCW and other routi
 # DOS-only (Phar Lap extender, VESA/VGA modes), not part of the Win32 build:
 #   vqm32/vesablit.cpp vqm32/vesavid.cpp vqm32/video.cpp
 
-# Assembly routines still to be rewritten in C++ (TASM syntax, not built):
-##   vqa32/unvqbuff.asm
-#   vqa32/unvqvesa.asm
-#   vqa32/unvqxmde.asm
-#   vqm32/audunzap.asm
-#   vqm32/crc.asm
-#   vqm32/drawchar.asm
-#   vqm32/fillrect.asm
-#   vqm32/huffdcmp.asm
-#   vqm32/lcwcomp.asm
-#   vqm32/lcwuncmp.asm
-#   vqm32/mcgabuf.asm
-#   vqm32/mono.asm
-#   vqm32/palette.asm
-#   vqm32/soscodec.asm
-#   vqm32/textprnt.asm
-#   vqm32/vb.asm
-#   vqm32/vesabuf.asm
-#   vqm32/xmode.asm
+# The original TASM (.asm) sources stay alongside for reference but are not
+# built: the routines this build needs have C++ versions in *_c.cpp files.
+# See PORTING.md for the full list.

@@ -256,10 +256,6 @@ target_compile_definitions(game PRIVATE PORT_GAME_TU WOLAPI_INTEGRATION WINSOCK_
 target_link_libraries(game PRIVATE wwlib vqa port_compat
     ddraw dsound dxguid winmm wsock32 ws2_32 ole32 oleaut32 uuid gdi32 user32)
 
-# Assembly routines still to be rewritten in C++ (TASM syntax, not built):
-##   2keyfbuf.asm
-#   2txtprnt.asm
-#   cpuid.asm
-#   ipxprot.asm
-#   lcwcomp.asm
-#   winasm.asm
+# The original TASM (.asm) sources stay alongside for reference but are not
+# built: the routines this build needs have C++ versions in *_c.cpp files.
+# See PORTING.md for the full list.
