@@ -121,8 +121,8 @@ template<class T> T ABS(T a)
 {
 	return (a < 0) ? -a : a;
 }
-// int ABS(int);	// modified version: Watcom-style template instantiation request
-// long ABS(long);	// modified version: Watcom-style template instantiation request
+inline int ABS(int a) {return(a < 0 ? -a : a);}	// modified version: Watcom template instantiation request, now defined
+inline long ABS(long a) {return(a < 0 ? -a : a);}	// modified version: Watcom template instantiation request, now defined
 
 // Returns the minimum of the two numbers.
 #ifdef MIN
@@ -132,9 +132,9 @@ template<class T> T MIN(T a, T b)
 {
 	return (b < a) ? b : a;
 };
-short MIN(short, short);
-// int MIN(int, int);	// modified version: Watcom-style template instantiation request
-// long MIN(long, long);	// modified version: Watcom-style template instantiation request
+inline short MIN(short a, short b) {return(a < b ? a : b);}	// modified version: Watcom template instantiation request, now defined
+inline int MIN(int a, int b) {return(a < b ? a : b);}	// modified version: Watcom template instantiation request, now defined
+inline long MIN(long a, long b) {return(a < b ? a : b);}	// modified version: Watcom template instantiation request, now defined
 
 // Returns the maximum of the two numbers.
 #ifdef MAX
@@ -144,9 +144,9 @@ template<class T> T MAX(T a, T b)
 {
 	return (b > a) ? b : a;
 };
-short MAX(short, short);
-// int MAX(int, int);	// modified version: Watcom-style template instantiation request
-// long MAX(long, long);	// modified version: Watcom-style template instantiation request
+inline short MAX(short a, short b) {return(a > b ? a : b);}	// modified version: Watcom template instantiation request, now defined
+inline int MAX(int a, int b) {return(a > b ? a : b);}	// modified version: Watcom template instantiation request, now defined
+inline long MAX(long a, long b) {return(a > b ? a : b);}	// modified version: Watcom template instantiation request, now defined
 #pragma option -Jgd
 
 // Returns the low word of a long

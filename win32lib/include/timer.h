@@ -174,6 +174,12 @@ extern	WinTimerClass	*WindowsTimer;
 //////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////// externs  //////////////////////////////////////////
 #ifndef FUNCTION_H
+/*
+** Modified version: the game defines its own global TickCount of another type.
+** Watcom's name mangling kept the two apart; GCC's does not, so the library's
+** copy is renamed in every file that includes this header.
+*/
+#define TickCount	WWLib_TickCount
 extern TimerClass					TickCount;
 #endif
 extern CountDownTimerClass		CountDown;

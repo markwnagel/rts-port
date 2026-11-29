@@ -22,10 +22,11 @@ add_library(vqa STATIC
     vqm32/targa.cpp
     vqm32/testvb.cpp
     vqm32/vertag.cpp
+    vqm32/vqm32_c.cpp
     vqm32/xmodepg.cpp
 )
 target_include_directories(vqa PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
-target_link_libraries(vqa PUBLIC port_compat)
+target_link_libraries(vqa PUBLIC port_compat wwlib)	# shares LCW and other routines
 
 # DOS-only (Phar Lap extender, VESA/VGA modes), not part of the Win32 build:
 #   vqm32/vesablit.cpp vqm32/vesavid.cpp vqm32/video.cpp

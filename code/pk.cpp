@@ -207,7 +207,7 @@ void PKey::Generate(Straw & random, int bits, PKey & fastkey, PKey & slowkey)
 		**	Generate the two random prime numbers. This is the longest
 		**	step.
 		*/
-		BigInt p = Generate_Prime(random, bits, &p);
+		BigInt p = Generate_Prime<BigInt>(random, bits, &p);
 		BigInt q = Generate_Prime(random, bits, &q);
 
 		/*

@@ -1,5 +1,6 @@
 # Westwood Win32 support library (graphics buffers, shapes, fonts, input, timers).
 add_library(wwlib STATIC
+    audio/audio_c.cpp
     audio/soundint.cpp
     audio/soundio.cpp
     audio/soundlck.cpp
@@ -7,14 +8,17 @@ add_library(wwlib STATIC
     dipthong/dipthong.cpp
     drawbuff/buffer.cpp
     drawbuff/buffglbl.cpp
+    drawbuff/drawbuff_c.cpp
     drawbuff/drawrect.cpp
     drawbuff/gbuffer.cpp
     drawbuff/iconcach.cpp
     drawbuff/regionsz.cpp
+    drawbuff/txtprnt_c.cpp
     font/font.cpp
     font/loadfont.cpp
     font/set_font.cpp
     iff/iff.cpp
+    iff/lcw_c.cpp
     iff/load.cpp
     iff/loadpcx.cpp
     iff/loadpict.cpp
@@ -22,6 +26,7 @@ add_library(wwlib STATIC
     iff/writepcx.cpp
     keyboard/keyboard.cpp
     keyboard/mouse.cpp
+    keyboard/wwmouse_c.cpp
     mem/alloc.cpp
     mem/mem.cpp
     mem/newdel.cpp
@@ -31,16 +36,19 @@ add_library(wwlib STATIC
     misc/findargv.cpp
     misc/irandom.cpp
     misc/lib.cpp
+    misc/misc_c.cpp
     misc/version.cpp
     mono/mono.cpp
     palette/loadpal.cpp
     palette/morphpal.cpp
+    palette/pal_c.cpp
     palette/palette.cpp
     playcd/getcd.cpp
+    profile/aprofile_c.cpp
     profile/wprofile.cpp
-    rawfile/rawfile.cpp
     shape/getshape.cpp
     shape/prioinit.cpp
+    shape/shape_c.cpp
     tile/iconset.cpp
     timer/timer.cpp
     timer/timerdwn.cpp
@@ -48,11 +56,14 @@ add_library(wwlib STATIC
     wincomm/modemreg.cpp
     wincomm/wincomm.cpp
     wsa/wsa.cpp
+    wsa/xordelta_c.cpp
     ww_win/windows.cpp
     ww_win/winhide.cpp
 )
 target_include_directories(wwlib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(wwlib PUBLIC port_compat)
+
+# rawfile/ is not part of win32lib.lib (see its makefile); the game has its own.
 
 # Assembly routines still to be rewritten in C++ (TASM syntax, not built):
 ##   audio/auduncmp.asm

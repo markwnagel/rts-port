@@ -1,5 +1,6 @@
 # The game itself. Source list mirrors the WIN32 object list in code/makefile.
 add_executable(game WIN32
+    2keyfbuf_c.cpp
     2keyfram.cpp
     _wsproto.cpp
     aadata.cpp
@@ -88,6 +89,7 @@ add_executable(game WIN32
     help.cpp
     house.cpp
     hsv.cpp
+    hwstubs_c.cpp
     iconlist.cpp
     idata.cpp
     infantry.cpp
@@ -150,9 +152,9 @@ add_executable(game WIN32
     odata.cpp
     options.cpp
     overlay.cpp
-    passedit.cpp
-    palette.cpp
     packet.cpp
+    palette.cpp
+    passedit.cpp
     pipe.cpp
     pk.cpp
     pkpipe.cpp
@@ -228,6 +230,7 @@ add_executable(game WIN32
     w95trace.cpp
     warhead.cpp
     weapon.cpp
+    winasm_c.cpp
     winstub.cpp
     wol_cgam.cpp
     wol_chat.cpp

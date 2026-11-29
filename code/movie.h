@@ -37,11 +37,9 @@
 #include <windows.h>
 #include <ddraw.h>
 
-#ifdef MPGEXPORT		  
-#define DLLCALL __declspec(dllexport)
-#else
-#define DLLCALL __declspec(dllimport)
-#endif
+/* Modified version: the MPEG DLL is not available; hwstubs_c.cpp provides
+** do-nothing versions of these functions, so they are not DLL imports. */
+#define DLLCALL
 
 typedef enum
 	{
