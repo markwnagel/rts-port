@@ -40,6 +40,8 @@
 #include "rotbmp.h"
 #define FILE_H
 #define WWMEM_H
+#define WWFILE_H	// modified version: as in function.h, keep the library's
+#define RAWFILE_H	// FileClass/RawFileClass out (the game has its own)
 #include	<wwlib32.h>
 
 

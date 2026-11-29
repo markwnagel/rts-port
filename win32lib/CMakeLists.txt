@@ -45,7 +45,6 @@ add_library(wwlib STATIC
     palette/palette.cpp
     playcd/getcd.cpp
     profile/aprofile_c.cpp
-    profile/wprofile.cpp
     shape/getshape.cpp
     shape/prioinit.cpp
     shape/shape_c.cpp
@@ -62,6 +61,10 @@ add_library(wwlib STATIC
 )
 target_include_directories(wwlib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(wwlib PUBLIC port_compat)
+
+# profile/wprofile.cpp (the sampling profiler) is left out: it needs the
+# library's own RawFileClass, which clashes with the game's. Profiling is off;
+# profile/aprofile_c.cpp has do-nothing entry points.
 
 # rawfile/ is not part of win32lib.lib (see its makefile); the game has its own.
 

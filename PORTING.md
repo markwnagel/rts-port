@@ -56,6 +56,7 @@ Every changed spot is marked "modified version" where a note helps.
 | Explicit instantiations in `heap.cpp`, `ccptr.cpp`, `mixfile.cpp`; vector bodies moved to `vectmpl.h` | Watcom instantiated templates whose bodies lived in a `.cpp` for the types named in `function.h` |
 | Library `TickCount` renamed to `WWLib_TickCount` | The game defines its own of another type; Watcom's name mangling kept them apart |
 | `rawfile/` left out of `win32lib` | The original library makefile didn't build it; the game has its own copy |
+| `profile/wprofile.cpp` left out; `rotbmp.cpp` hides the library's file classes | The game and the library each define `FileClass`, `RawFileClass`, `MonoClass` and `WWKeyboardClass`. With GCC's name mangling, mixing them would silently pick one class's inline functions for both. No library object that gets linked now uses the library's versions |
 | `WOLAPI_INTEGRATION` defined | As in the original makefile (Westwood Online; the service is long gone) |
 
 ### Files missing from the release
