@@ -20,6 +20,23 @@ jobs:
           name: game-win32
           path: build/code/game.exe
 
+  linux-sdl2:
+    # The SDL2 port in progress: 32-bit Linux, library and integration test.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build gcc-multilib g++-multilib libsdl2-dev:i386
+      - name: Configure
+        run: cmake -S . -B build-sdl -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/linux-i686.cmake
+      - name: Build
+        run: cmake --build build-sdl
+      - name: Test
+        run: ./build-sdl/wwlib_sdl_test
+
   tests:
     runs-on: ubuntu-24.04
     steps:

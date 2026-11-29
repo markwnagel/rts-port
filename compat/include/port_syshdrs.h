@@ -39,6 +39,7 @@
 #include <process.h>
 #include <dos.h>		/* compat/include/dos.h, which pulls in MinGW's */
 
+#ifndef PORT_SDL2
 #include <windows.h>
 #include <winerror.h>
 #include <mmsystem.h>
@@ -57,6 +58,17 @@
 #include <mmstream.h>
 #include <amstream.h>
 #include <ddstream.h>
+
+#else
+/* SDL2 build: the emulated Windows headers in compat/win32/include. */
+#include <windows.h>
+#include <mmsystem.h>
+#include <winsock.h>
+#include <ddraw.h>
+#include <dsound.h>
+/* The library defines its own random(), unrelated to POSIX random(). */
+#define random Port_WW_random
+#endif
 
 #ifdef __cplusplus
 #include <cstddef>

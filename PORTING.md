@@ -154,15 +154,54 @@ an SDL2 implementation in `platform/sdl2/`:
 
 `tests/platform_selftest.cpp` checks all of this headless (SDL's dummy video
 and audio drivers), drawing through the ported library routines and reading
-the presented pixels back. Steps still to do:
+the presented pixels back.
 
-1. A minimal Windows-types shim, so `win32lib` compiles on Linux, with
-   DirectDraw, DirectSound, the keyboard code and the timers replaced by
-   platform calls.
-2. The game's startup and message loop on the platform layer. Westwood
+### Emulated Windows API (`compat/win32/`)
+
+SDL2 builds (`-DCMAKE_TOOLCHAIN_FILE=cmake/linux-i686.cmake`, which selects
+`PORT_PLATFORM=SDL2`) compile the original Win95 code paths against an
+emulation of the parts of the Windows API they use, rather than rewriting each
+subsystem. The original sources need few changes that way.
+
+* **DirectDraw** (`ddraw_emu.cpp`): the primary surface is the platform
+  framebuffer and other surfaces are plain memory. Offscreen surfaces report
+  system memory, which steers the game onto its software drawing paths; the
+  primary does not, because start-up treats that as fatal. `Blt` handles
+  colour fill and copies; palettes go to the platform.
+* **DirectSound** (`dsound_emu.cpp`): a software mixer. Each buffer keeps
+  its own format and is resampled into one 22050 Hz stereo output, with
+  DirectSound's volume and pan. Play cursors advance as the mixer consumes
+  data, which the library's streaming code (refilling looping buffers ahead
+  of the cursor) depends on.
+* **Timers** (`timeSetEvent`) fire from `Platform_Pump()`. The game's tick
+  counter (`WinTimerClass`) reads the clock directly instead, because some
+  loops wait on it without pumping.
+* **Everything else** (`windows.h`, `win32emu.cpp`): types, message boxes,
+  critical sections, an always-empty registry, cursor and key state, drive
+  queries (only C:, a fixed disk), `_findfirst`, and DOS C-library extras
+  (`itoa`, `strupr`, `_splitpath`, ...).
+
+Rules that keep this working:
+
+* SDL2 builds define `WIN32` (the original's switch for its Win95 code) but
+  never `_WIN32`, which system headers read as "this is Windows". Library
+  headers that defined `_WIN32` are guarded with `PORT_SDL2`.
+* SDL's own headers also read `WIN32` as Windows, so code built with the game's
+  settings includes SDL through `compat/win32/include/port_sdl.h`.
+* Left out of the SDL2 build: the serial-modem code (`win32lib/wincomm`) and
+  the library's keyboard class (the game uses its own).
+
+`tests/wwlib_sdl_test.cpp` runs the library's real start-up on the
+emulation: `Set_Video_Mode`, a `GraphicBufferClass` on the primary surface,
+drawing and blits, palettes, timers, the tick counter in a busy-wait loop, and
+DirectSound playback (22 checks; run in CI).
+
+### Steps still to do
+
+1. The game's startup and message loop on the platform layer. Westwood
    Online, DDE, MCI/MPEG movies, modem and network play are left out of that
    build.
-3. The Emscripten target and a loader page that fetches the game's `.MIX`
+2. The Emscripten target and a loader page that fetches the game's `.MIX`
    files from a URL you control (kept private; see the README).
 
 ## Roadmap

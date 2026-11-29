@@ -7,7 +7,9 @@
 #ifndef PORT_COMPAT_DOS_H
 #define PORT_COMPAT_DOS_H
 
+#ifndef PORT_SDL2
 #include_next <dos.h>
+#endif
 #include <io.h>
 
 #ifndef _A_NORMAL

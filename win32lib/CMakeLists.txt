@@ -59,6 +59,14 @@ add_library(wwlib STATIC
     ww_win/windows.cpp
     ww_win/winhide.cpp
 )
+if(PORT_PLATFORM STREQUAL "SDL2")
+  # Not part of the SDL2 build: serial-modem support (modem play is not
+  # supported there) and the library's keyboard class (the game has its own,
+  # code/key.cpp).
+  get_target_property(WWLIB_SOURCES wwlib SOURCES)
+  list(REMOVE_ITEM WWLIB_SOURCES wincomm/wincomm.cpp wincomm/modemreg.cpp keyboard/keyboard.cpp)
+  set_property(TARGET wwlib PROPERTY SOURCES ${WWLIB_SOURCES})
+endif()
 target_include_directories(wwlib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(wwlib PUBLIC port_compat)
 

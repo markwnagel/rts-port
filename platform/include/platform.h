@@ -73,6 +73,10 @@ void Platform_Set_Input_Handler(const PlatformInputHandler *handler);
  * about 60 times a second, so a game loop that calls this often is drawn. */
 void Platform_Pump(void);
 
+/* Called at the start of every Platform_Pump(), e.g. to run emulated timers.
+ * Pass 0 to remove it. */
+void Platform_Set_Pump_Hook(void (*hook)(void));
+
 void Platform_Get_Mouse(int *x, int *y);		/* game screen coordinates */
 int  Platform_Mouse_Buttons(void);				/* PLATFORM_MOUSE_* bits */
 int  Platform_Key_Down(int vk);					/* current state of a key */

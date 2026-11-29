@@ -1,0 +1,244 @@
+/*
+ * ddraw.h - the DirectDraw subset this code uses, emulated in software for
+ * builds that do not target Windows (PORT_SDL2). See ddraw_emu.cpp.
+ *
+ * Part of a modified version of the GPL v3 Westwood/EA source release.
+ *
+ * The primary surface is the platform framebuffer (platform.h); other
+ * surfaces are plain memory and report DDSCAPS_SYSTEMMEMORY, which steers
+ * the game onto its software drawing paths. Palettes go to the platform.
+ */
+#ifndef PORT_WIN32EMU_DDRAW_H
+#define PORT_WIN32EMU_DDRAW_H
+
+#include <windows.h>
+#include "unknwn.h"
+
+#define MAKE_DDHRESULT(code) ((HRESULT)(0x88760000ul | (code)))
+#define DD_OK S_OK
+#define DDERR_SURFACELOST MAKE_DDHRESULT(450)
+#define DDERR_NO3D MAKE_DDHRESULT(700)
+#define DDERR_NOT4BITCOLOR MAKE_DDHRESULT(701)
+#define DDERR_NOT4BITCOLORINDEX MAKE_DDHRESULT(702)
+#define DDERR_NOT8BITCOLOR MAKE_DDHRESULT(703)
+#define DDERR_ALREADYINITIALIZED MAKE_DDHRESULT(600)
+#define DDERR_BLTFASTCANTCLIP MAKE_DDHRESULT(601)
+#define DDERR_CANNOTATTACHSURFACE MAKE_DDHRESULT(602)
+#define DDERR_CANNOTDETACHSURFACE MAKE_DDHRESULT(603)
+#define DDERR_CANTCREATEDC MAKE_DDHRESULT(604)
+#define DDERR_CANTDUPLICATE MAKE_DDHRESULT(605)
+#define DDERR_CANTLOCKSURFACE MAKE_DDHRESULT(606)
+#define DDERR_CLIPPERISUSINGHWND MAKE_DDHRESULT(607)
+#define DDERR_COLORKEYNOTSET MAKE_DDHRESULT(608)
+#define DDERR_CURRENTLYNOTAVAIL MAKE_DDHRESULT(609)
+#define DDERR_DIRECTDRAWALREADYCREATED MAKE_DDHRESULT(610)
+#define DDERR_EXCEPTION MAKE_DDHRESULT(611)
+#define DDERR_EXCLUSIVEMODEALREADYSET MAKE_DDHRESULT(612)
+#define DDERR_GENERIC MAKE_DDHRESULT(613)
+#define DDERR_HEIGHTALIGN MAKE_DDHRESULT(614)
+#define DDERR_HWNDALREADYSET MAKE_DDHRESULT(615)
+#define DDERR_HWNDSUBCLASSED MAKE_DDHRESULT(616)
+#define DDERR_IMPLICITLYCREATED MAKE_DDHRESULT(617)
+#define DDERR_INCOMPATIBLEPRIMARY MAKE_DDHRESULT(618)
+#define DDERR_INVALIDCAPS MAKE_DDHRESULT(619)
+#define DDERR_INVALIDCLIPLIST MAKE_DDHRESULT(620)
+#define DDERR_INVALIDDIRECTDRAWGUID MAKE_DDHRESULT(621)
+#define DDERR_INVALIDMODE MAKE_DDHRESULT(622)
+#define DDERR_INVALIDOBJECT MAKE_DDHRESULT(623)
+#define DDERR_INVALIDPARAMS MAKE_DDHRESULT(624)
+#define DDERR_INVALIDPIXELFORMAT MAKE_DDHRESULT(625)
+#define DDERR_INVALIDPOSITION MAKE_DDHRESULT(626)
+#define DDERR_INVALIDRECT MAKE_DDHRESULT(627)
+#define DDERR_INVALIDSURFACETYPE MAKE_DDHRESULT(628)
+#define DDERR_LOCKEDSURFACES MAKE_DDHRESULT(629)
+#define DDERR_NOALPHAHW MAKE_DDHRESULT(630)
+#define DDERR_NOANTITEARHW MAKE_DDHRESULT(631)
+#define DDERR_NOBLTHW MAKE_DDHRESULT(632)
+#define DDERR_NOBLTQUEUEHW MAKE_DDHRESULT(633)
+#define DDERR_NOCLIPLIST MAKE_DDHRESULT(634)
+#define DDERR_NOCLIPPERATTACHED MAKE_DDHRESULT(635)
+#define DDERR_NOCOLORCONVHW MAKE_DDHRESULT(636)
+#define DDERR_NOCOLORKEY MAKE_DDHRESULT(637)
+#define DDERR_NOCOLORKEYHW MAKE_DDHRESULT(638)
+#define DDERR_NOCOOPERATIVELEVELSET MAKE_DDHRESULT(639)
+#define DDERR_NODC MAKE_DDHRESULT(640)
+#define DDERR_NODDROPSHW MAKE_DDHRESULT(641)
+#define DDERR_NODIRECTDRAWHW MAKE_DDHRESULT(642)
+#define DDERR_NODIRECTDRAWSUPPORT MAKE_DDHRESULT(643)
+#define DDERR_NOEMULATION MAKE_DDHRESULT(644)
+#define DDERR_NOEXCLUSIVEMODE MAKE_DDHRESULT(645)
+#define DDERR_NOFLIPHW MAKE_DDHRESULT(646)
+#define DDERR_NOGDI MAKE_DDHRESULT(647)
+#define DDERR_NOHWND MAKE_DDHRESULT(648)
+#define DDERR_NOMIRRORHW MAKE_DDHRESULT(649)
+#define DDERR_NOOVERLAYDEST MAKE_DDHRESULT(650)
+#define DDERR_NOOVERLAYHW MAKE_DDHRESULT(651)
+#define DDERR_NOPALETTEATTACHED MAKE_DDHRESULT(652)
+#define DDERR_NOPALETTEHW MAKE_DDHRESULT(653)
+#define DDERR_NORASTEROPHW MAKE_DDHRESULT(654)
+#define DDERR_NOROTATIONHW MAKE_DDHRESULT(655)
+#define DDERR_NOSTRETCHHW MAKE_DDHRESULT(656)
+#define DDERR_NOTAOVERLAYSURFACE MAKE_DDHRESULT(657)
+#define DDERR_NOTEXTUREHW MAKE_DDHRESULT(658)
+#define DDERR_NOTFLIPPABLE MAKE_DDHRESULT(659)
+#define DDERR_NOTFOUND MAKE_DDHRESULT(660)
+#define DDERR_NOTLOCKED MAKE_DDHRESULT(661)
+#define DDERR_NOTPALETTIZED MAKE_DDHRESULT(662)
+#define DDERR_NOVSYNCHW MAKE_DDHRESULT(663)
+#define DDERR_NOZBUFFERHW MAKE_DDHRESULT(664)
+#define DDERR_NOZOVERLAYHW MAKE_DDHRESULT(665)
+#define DDERR_OUTOFCAPS MAKE_DDHRESULT(666)
+#define DDERR_OUTOFMEMORY MAKE_DDHRESULT(667)
+#define DDERR_OUTOFVIDEOMEMORY MAKE_DDHRESULT(668)
+#define DDERR_OVERLAYCANTCLIP MAKE_DDHRESULT(669)
+#define DDERR_OVERLAYCOLORKEYONLYONEACTIVE MAKE_DDHRESULT(670)
+#define DDERR_OVERLAYNOTVISIBLE MAKE_DDHRESULT(671)
+#define DDERR_PALETTEBUSY MAKE_DDHRESULT(672)
+#define DDERR_PRIMARYSURFACEALREADYEXISTS MAKE_DDHRESULT(673)
+#define DDERR_REGIONTOOSMALL MAKE_DDHRESULT(674)
+#define DDERR_SURFACEALREADYATTACHED MAKE_DDHRESULT(675)
+#define DDERR_SURFACEALREADYDEPENDENT MAKE_DDHRESULT(676)
+#define DDERR_SURFACEBUSY MAKE_DDHRESULT(677)
+#define DDERR_SURFACEISOBSCURED MAKE_DDHRESULT(678)
+#define DDERR_SURFACENOTATTACHED MAKE_DDHRESULT(679)
+#define DDERR_TOOBIGHEIGHT MAKE_DDHRESULT(680)
+#define DDERR_TOOBIGSIZE MAKE_DDHRESULT(681)
+#define DDERR_TOOBIGWIDTH MAKE_DDHRESULT(682)
+#define DDERR_UNSUPPORTED MAKE_DDHRESULT(683)
+#define DDERR_UNSUPPORTEDFORMAT MAKE_DDHRESULT(684)
+#define DDERR_UNSUPPORTEDMASK MAKE_DDHRESULT(685)
+#define DDERR_VERTICALBLANKINPROGRESS MAKE_DDHRESULT(686)
+#define DDERR_WASSTILLDRAWING MAKE_DDHRESULT(687)
+#define DDERR_WRONGMODE MAKE_DDHRESULT(688)
+#define DDERR_XALIGN MAKE_DDHRESULT(689)
+
+/* Cooperative levels */
+#define DDSCL_FULLSCREEN    0x00000001
+#define DDSCL_ALLOWREBOOT   0x00000002
+#define DDSCL_NOWINDOWCHANGES 0x00000004
+#define DDSCL_NORMAL        0x00000008
+#define DDSCL_EXCLUSIVE     0x00000010
+#define DDSCL_ALLOWMODEX    0x00000040
+
+/* Surface description flags */
+#define DDSD_CAPS           0x00000001
+#define DDSD_HEIGHT         0x00000002
+#define DDSD_WIDTH          0x00000004
+#define DDSD_PITCH          0x00000008
+#define DDSD_BACKBUFFERCOUNT 0x00000020
+#define DDSD_PIXELFORMAT    0x00001000
+
+/* Surface capabilities */
+#define DDSCAPS_BACKBUFFER       0x00000004
+#define DDSCAPS_COMPLEX          0x00000008
+#define DDSCAPS_FLIP             0x00000010
+#define DDSCAPS_FRONTBUFFER      0x00000020
+#define DDSCAPS_OFFSCREENPLAIN   0x00000040
+#define DDSCAPS_PRIMARYSURFACE   0x00000200
+#define DDSCAPS_SYSTEMMEMORY     0x00000800
+#define DDSCAPS_VIDEOMEMORY      0x00004000
+#define DDSCAPS_MODEX            0x00200000
+
+/* Blt / Lock / status */
+#define DDBLT_ASYNC          0x00000200
+#define DDBLT_COLORFILL      0x00000400
+#define DDBLT_KEYSRC         0x00008000
+#define DDBLT_WAIT           0x01000000
+#define DDLOCK_WAIT          0x00000001
+#define DDLOCK_SURFACEMEMORYPTR 0x00000000
+#define DDGBS_CANBLT         0x00000001
+#define DDGBS_ISBLTDONE      0x00000002
+#define DDWAITVB_BLOCKBEGIN  0x00000001
+#define DDFLIP_WAIT          0x00000001
+
+/* Driver capabilities */
+#define DDCAPS_BANKSWITCHED  0x00000080
+#define DDCAPS_BLT           0x00000040
+#define DDCAPS_BLTCOLORFILL  0x04000000
+#define DDCAPS_BLTQUEUE      0x00000100
+#define DDCAPS_CANBLTSYSMEM  0x80000000
+#define DDCAPS_NOHARDWARE    0x02000000
+#define DDCAPS_PALETTEVSYNC  0x00008000
+
+/* Palette capabilities */
+#define DDPCAPS_8BIT         0x00000004
+#define DDPCAPS_ALLOW256     0x00000040
+
+typedef struct _DDSCAPS { DWORD dwCaps; } DDSCAPS, *LPDDSCAPS;
+typedef struct _DDCOLORKEY { DWORD dwColorSpaceLowValue, dwColorSpaceHighValue; } DDCOLORKEY, *LPDDCOLORKEY;
+typedef struct _DDPIXELFORMAT {
+	DWORD dwSize, dwFlags, dwFourCC, dwRGBBitCount, dwRBitMask, dwGBitMask, dwBBitMask, dwRGBAlphaBitMask;
+} DDPIXELFORMAT, *LPDDPIXELFORMAT;
+typedef struct _DDSURFACEDESC {
+	DWORD dwSize, dwFlags, dwHeight, dwWidth;
+	LONG lPitch;
+	DWORD dwBackBufferCount, dwRefreshRate, dwAlphaBitDepth, dwReserved;
+	LPVOID lpSurface;
+	DDCOLORKEY ddckCKDestOverlay, ddckCKDestBlt, ddckCKSrcOverlay, ddckCKSrcBlt;
+	DDPIXELFORMAT ddpfPixelFormat;
+	DDSCAPS ddsCaps;
+} DDSURFACEDESC, *LPDDSURFACEDESC;
+typedef struct _DDBLTFX {
+	DWORD dwSize, dwDDFX, dwROP, dwDDROP, dwRotationAngle, dwZBufferOpCode, dwZBufferLow, dwZBufferHigh;
+	DWORD dwZBufferBaseDest, dwZDestConstBitDepth, dwZDestConst, dwZSrcConstBitDepth, dwZSrcConst;
+	DWORD dwAlphaEdgeBlendBitDepth, dwAlphaEdgeBlend, dwReserved, dwAlphaDestConstBitDepth, dwAlphaDestConst;
+	DWORD dwAlphaSrcConstBitDepth, dwAlphaSrcConst, dwFillColor;
+	DDCOLORKEY ddckDestColorkey, ddckSrcColorkey;
+} DDBLTFX, *LPDDBLTFX;
+typedef struct _DDCAPS {
+	DWORD dwSize, dwCaps, dwCaps2, dwCKeyCaps, dwFXCaps, dwFXAlphaCaps, dwPalCaps, dwSVCaps;
+	DWORD dwAlphaBltConstBitDepths, dwAlphaBltPixelBitDepths, dwAlphaBltSurfaceBitDepths;
+	DWORD dwAlphaOverlayConstBitDepths, dwAlphaOverlayPixelBitDepths, dwAlphaOverlaySurfaceBitDepths;
+	DWORD dwZBufferBitDepths, dwVidMemTotal, dwVidMemFree, dwMaxVisibleOverlays, dwCurrVisibleOverlays;
+	DWORD dwNumFourCCCodes, dwAlignBoundarySrc, dwAlignSizeSrc, dwAlignBoundaryDest, dwAlignSizeDest;
+	DWORD dwAlignStrideAlign, dwRops[8];
+	DDSCAPS ddsCaps;
+	DWORD dwReserved[32];
+} DDCAPS, *LPDDCAPS;
+
+struct IDirectDrawPalette : public IUnknown {
+	virtual HRESULT GetEntries(DWORD flags, DWORD start, DWORD count, LPPALETTEENTRY entries) = 0;
+	virtual HRESULT SetEntries(DWORD flags, DWORD start, DWORD count, LPPALETTEENTRY entries) = 0;
+};
+
+struct IDirectDrawSurface : public IUnknown {
+	virtual HRESULT AddAttachedSurface(IDirectDrawSurface *surface) = 0;
+	virtual HRESULT Blt(LPRECT dest, IDirectDrawSurface *src, LPRECT src_rect, DWORD flags, LPDDBLTFX fx) = 0;
+	virtual HRESULT Flip(IDirectDrawSurface *target, DWORD flags) = 0;
+	virtual HRESULT GetBltStatus(DWORD flags) = 0;
+	virtual HRESULT GetCaps(LPDDSCAPS caps) = 0;
+	virtual HRESULT GetPalette(IDirectDrawPalette **palette) = 0;
+	virtual HRESULT GetSurfaceDesc(LPDDSURFACEDESC desc) = 0;
+	virtual HRESULT IsLost(void) = 0;
+	virtual HRESULT Lock(LPRECT rect, LPDDSURFACEDESC desc, DWORD flags, HANDLE event) = 0;
+	virtual HRESULT Restore(void) = 0;
+	virtual HRESULT SetPalette(IDirectDrawPalette *palette) = 0;
+	virtual HRESULT Unlock(LPVOID ptr) = 0;
+};
+
+struct IDirectDraw : public IUnknown {
+	virtual HRESULT CreatePalette(DWORD flags, LPPALETTEENTRY entries, IDirectDrawPalette **palette, IUnknown *outer) = 0;
+	virtual HRESULT CreateSurface(LPDDSURFACEDESC desc, IDirectDrawSurface **surface, IUnknown *outer) = 0;
+	virtual HRESULT GetCaps(LPDDCAPS driver, LPDDCAPS emulation) = 0;
+	virtual HRESULT RestoreDisplayMode(void) = 0;
+	virtual HRESULT SetCooperativeLevel(HWND window, DWORD flags) = 0;
+	virtual HRESULT SetDisplayMode(DWORD width, DWORD height, DWORD bpp) = 0;
+	virtual HRESULT WaitForVerticalBlank(DWORD flags, HANDLE event) = 0;
+};
+
+struct IDirectDraw2 : public IDirectDraw {
+	using IDirectDraw::SetDisplayMode;
+	virtual HRESULT SetDisplayMode(DWORD width, DWORD height, DWORD bpp, DWORD refresh, DWORD flags) = 0;
+	virtual HRESULT GetAvailableVidMem(LPDDSCAPS caps, LPDWORD total, LPDWORD free) = 0;
+};
+
+typedef IDirectDraw *LPDIRECTDRAW;
+typedef IDirectDraw2 *LPDIRECTDRAW2;
+typedef IDirectDrawSurface *LPDIRECTDRAWSURFACE;
+typedef IDirectDrawPalette *LPDIRECTDRAWPALETTE;
+
+extern const IID IID_IDirectDraw2;
+
+HRESULT WINAPI DirectDrawCreate(GUID *driver, LPDIRECTDRAW *object, IUnknown *outer);
+
+#endif

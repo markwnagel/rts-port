@@ -12,7 +12,10 @@
  * (see win32lib/include/wwstd.h). The game's makefile passed /DWIN32=1, so
  * the game target defines PORT_GAME_TU to keep it. */
 #undef WIN32
-#ifdef PORT_GAME_TU
+#if defined(PORT_GAME_TU) || defined(PORT_SDL2)
+/* SDL2 builds compile the Win95 code paths (against the emulated API), and
+ * must keep the library headers from defining _WIN32, which system headers
+ * take to mean "this is Windows". */
 #define WIN32 1
 #endif
 

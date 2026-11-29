@@ -105,7 +105,7 @@
  *   GVPC::Print -- stub function to print a long on a graphic view port   *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-#ifndef _WIN32 // Denzil 6/2/98 Watcom 11.0 complains without this check
+#if !defined(_WIN32) && !defined(PORT_SDL2) // Denzil 6/2/98 Watcom 11.0 complains without this check	/* modified version */
 #define _WIN32
 #endif // _WIN32
 

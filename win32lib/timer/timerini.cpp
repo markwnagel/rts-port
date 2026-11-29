@@ -41,6 +41,20 @@
 #include "timer.h"
 #include <wwprofile.h>
 
+#ifdef PORT_SDL2
+/*
+** Modified version: in SDL2 builds the tick counts come straight from the
+** clock. The periodic timer callback only runs when the game pumps events,
+** and some loops wait on the tick count without pumping.
+*/
+#include "platform.h"
+static unsigned long PortTimerStart;
+static unsigned Port_Ticks(unsigned frequency)
+{
+	return (unsigned)((unsigned long long)(Platform_Ticks_Ms() - PortTimerStart) * frequency / 1000);
+}
+#endif
+
 /////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////// Defines /////////////////////////////////////
 
@@ -116,6 +130,9 @@ WinTimerClass::WinTimerClass (UINT freq, BOOL partial)
 	//
 	// Install the timer callback event handler
 	//
+#ifdef PORT_SDL2
+	PortTimerStart = Platform_Ticks_Ms();
+#endif
 	TimerHandle = timeSetEvent ( 1000/freq , 1 , Timer_Callback , 0 , TIME_PERIODIC);
 	TimerSystemOn = success = ( TimerHandle !=0 );
 
@@ -284,6 +301,9 @@ void WinTimerClass::Update_Tick_Count ( void )
 
 unsigned WinTimerClass::Get_System_Tick_Count ( void )
 {
+#ifdef PORT_SDL2
+	return ( Port_Ticks(Frequency) );
+#endif
 	return ( SysTicks );
 }
 
@@ -304,5 +324,8 @@ unsigned WinTimerClass::Get_System_Tick_Count ( void )
 
 unsigned WinTimerClass::Get_User_Tick_Count ( void )
 {
+#ifdef PORT_SDL2
+	return ( Port_Ticks(Frequency) );
+#endif
 	return ( UserTicks );
 }

@@ -46,7 +46,9 @@
 
 #ifndef WIN32
 #define	WIN32
+#ifndef PORT_SDL2	/* modified version: not on non-Windows builds */
 #define	_WIN32
+#endif
 #endif	//WIN32
 #include <windows.h>
 

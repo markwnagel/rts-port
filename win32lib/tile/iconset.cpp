@@ -38,7 +38,9 @@
 
 //#include	"function.h"
 
+#ifndef PORT_SDL2	/* modified version: not on non-Windows builds */
 #define		_WIN32
+#endif
 #define		WIN32_LEAN_AND_MEAN
 
 #include	<dos.h>

@@ -31,6 +31,8 @@ Uint32 Palette[256];
 unsigned long LastPresent;
 
 PlatformInputHandler Handler;
+void (*PumpHook)(void);
+bool InPump;
 unsigned char KeyState[256];
 int MouseX, MouseY, MouseButtons;
 
@@ -254,8 +256,17 @@ void Platform_Set_Input_Handler(const PlatformInputHandler *handler)
 	if (handler) Handler = *handler; else memset(&Handler, 0, sizeof(Handler));
 }
 
+void Platform_Set_Pump_Hook(void (*hook)(void))
+{
+	PumpHook = hook;
+}
+
 void Platform_Pump(void)
 {
+	/* Input handlers and hooks may call back into code that pumps. */
+	if (InPump) return;
+	InPump = true;
+	if (PumpHook) PumpHook();
 	SDL_Event e;
 	while (SDL_PollEvent(&e)) {
 		switch (e.type) {
@@ -304,6 +315,7 @@ void Platform_Pump(void)
 		}
 	}
 	if (Platform_Ticks_Ms() - LastPresent >= 16) Platform_Present();
+	InPump = false;
 }
 
 void Platform_Get_Mouse(int *x, int *y)

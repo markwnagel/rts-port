@@ -60,7 +60,7 @@ extern	void Colour_Debug (int call_number);
 #pragma 	pack(4)
 
 #define WIN32
-#ifndef _WIN32 // Denzil 6/2/98 Watcom 11.0 complains without this check
+#if !defined(_WIN32) && !defined(PORT_SDL2) // Denzil 6/2/98 Watcom 11.0 complains without this check	/* modified version */
 #define _WIN32
 #endif // _WIN32
 
