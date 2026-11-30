@@ -22,11 +22,16 @@
 
 /* --- Calling conventions and keywords ------------------------------------ */
 
+#if defined(__i386__)
 #ifndef __cdecl
 #define __cdecl __attribute__((cdecl))
 #endif
 #ifndef __stdcall
 #define __stdcall __attribute__((stdcall))
+#endif
+#else	/* e.g. WebAssembly: one calling convention */
+#define __cdecl
+#define __stdcall
 #endif
 #define _cdecl __cdecl
 #define _stdcall __stdcall

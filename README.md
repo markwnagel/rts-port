@@ -18,7 +18,8 @@ toolchain.
 | 1 | Build the Win32 game with modern GCC (MinGW-w64) and CMake | **Done.** Every file compiles, all assembly is replaced by C++, and `game.exe` links |
 | 1b | Run it: fix what breaks at runtime on Windows | Next. Not yet run; see [PORTING.md](PORTING.md#what-has-not-been-tested) |
 | 2 | Clean up: warnings on, MSVC build, 64-bit-safe types | Planned |
-| 3 | SDL2 platform layer for Linux and macOS | Planned |
+| 3 | SDL2 platform layer for Linux (32-bit) | **Starts up.** Runs the original start-up headless and stops cleanly without data; not yet run with real data |
+| 4 | Browser build (WebAssembly) with a private loader page | **Starts up** in Chromium the same way; see [web/README.md](web/README.md) |
 
 What was changed, and why, is in [PORTING.md](PORTING.md).
 
@@ -64,6 +65,12 @@ You need the game's data files from a copy you own. EA sells it as part of
 holds the game's `.MIX` files. Nothing has been verified at runtime yet, so
 expect problems; issue reports with details are welcome.
 
+### In a browser
+
+The web build loads your own data files from a private location you control
+and keeps them in your browser; nothing is bundled or published. How to build
+it and host it privately is in [web/README.md](web/README.md).
+
 ## Layout
 
 | Path | Contents |
@@ -72,7 +79,9 @@ expect problems; issue reports with details are welcome.
 | `win32lib/` | Westwood's Win32 support library (graphics buffers, shapes, fonts, input, timers, audio) |
 | `winvq/` | VQA movie player (Win32) |
 | `compat/` | New: shims for Watcom/DOS-isms, stand-ins for the proprietary libraries |
-| `tests/` | New: tests for the replaced assembly routines |
+| `platform/` | New: platform layer (SDL2, and a browser back end) |
+| `web/` | New: the browser loader page |
+| `tests/` | New: tests for the replaced assembly routines, the platform layer and the web page |
 | `cmake/` | New: toolchain file |
 | `wwflat32/`, `vq/`, `ipx/`, `launch/`, `launcher/`, `tools/` | DOS-era libraries, the launcher and tools from the release; not built |
 

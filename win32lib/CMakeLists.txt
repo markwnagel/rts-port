@@ -59,8 +59,8 @@ add_library(wwlib STATIC
     ww_win/windows.cpp
     ww_win/winhide.cpp
 )
-if(PORT_PLATFORM STREQUAL "SDL2")
-  # Not part of the SDL2 build: serial-modem support (modem play is not
+if(PORT_EMULATED_WIN32)
+  # Not part of the SDL2 or WEB builds: serial-modem support (modem play is not
   # supported there) and the library's keyboard class (the game has its own,
   # code/key.cpp).
   get_target_property(WWLIB_SOURCES wwlib SOURCES)

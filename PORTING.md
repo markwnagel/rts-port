@@ -226,11 +226,36 @@ CI runs the whole start-up headless with no data and checks that it stops
 with the "data files were not found" message. Running with real data has not
 been possible here yet.
 
+### Browser build (`PORT_PLATFORM=WEB`)
+
+`emcmake cmake` selects it. It is the SDL2 build's emulated Windows layer on
+a second platform back end, `platform/web/platform_web.cpp`, written directly
+on Emscripten's HTML5 API (canvas `ImageData` for video, DOM key and mouse
+events, a Web Audio `ScriptProcessorNode` that pulls from the DirectSound
+mixer, resampled to the context's rate). No SDL is needed, so Ubuntu's
+frozen-cache Emscripten package works.
+
+- **Asyncify.** The game's loops never return to the browser, so
+  `Platform_Pump()` yields with `emscripten_sleep(0)` about 60 times a
+  second; event callbacks only queue events.
+- **Same layout as the 32-bit builds:** wasm32 has 4-byte `long` and
+  pointers, so the packed structures and pointer-in-`long` code are unchanged.
+- **Clang.** Emscripten's compiler is stricter than GCC with `-fpermissive`.
+  The fixes are small and shared by all builds: `this->` in templates,
+  forward declarations before use, no `static` on out-of-class member
+  definitions, no extra qualification, no implicit `int`, `const` casts on
+  `strchr`, and explicit constructors in the trigger action/event tables.
+- **Entry point.** Ubuntu pairs Emscripten 3.1.6 with clang 18, which renames
+  `main(argc, argv)` to a symbol that version does not look for, so the web
+  build defines `main(void)` (`code/sdl_main.cpp`).
+- **Files.** `web/loader.js` mounts IDBFS at `/game`, downloads the `.MIX`
+  files there once from `dataUrl`, writes back saves and settings, then
+  `chdir`s there and calls `main`. `tests/web/smoke.js` tests it headless.
+
 ### Steps still to do
 
-1. Run with real game data and fix what breaks.
-2. The Emscripten target and a loader page that fetches the game's `.MIX`
-   files from a URL you control (kept private; see the README).
+1. Run with real game data (Linux and browser) and fix what breaks.
+2. Movies, sound and input checked by hand; touch input for tablets.
 
 ## Roadmap
 

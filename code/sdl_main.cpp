@@ -12,7 +12,23 @@
 
 int PASCAL WinMain(HINSTANCE instance, HINSTANCE, char *command_line, int command_show);
 
+#if defined(__EMSCRIPTEN__)
+/*
+ * Emscripten 3.1.6 with a newer clang (as packaged by Ubuntu) does not find
+ * main(argc, argv), which clang renames; main(void) links everywhere. The
+ * page starts the game with no arguments.
+ */
+static int Port_Main(int argc, char *argv[]);
+int main(void)
+{
+	static char name[] = "game";
+	char *argv[] = { name, 0 };
+	return Port_Main(1, argv);
+}
+static int Port_Main(int argc, char *argv[])
+#else
 int main(int argc, char *argv[])
+#endif
 {
 	setvbuf(stdout, NULL, _IONBF, 0);	// the original printed some messages
 

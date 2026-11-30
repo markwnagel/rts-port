@@ -51,6 +51,9 @@ extern GraphicViewPortClass	SeenBuff;
 #else
 extern GraphicBufferClass	SeenBuff;
 #endif
+void Fancy_Text_Print(int text, unsigned x, unsigned y, RemapControlType * fore, unsigned back, TextPrintType flag, ...);
+void Conditional_Hide_Mouse(int x1, int y1, int x2, int y2);
+void Conditional_Show_Mouse(void);
 
 
 /***************************************************************************
@@ -281,7 +284,7 @@ TListClass<T>::TListClass(int id, int x, int y, int w, int h, TextPrintType flag
 	/*
 	**	Set the list box to a default state.
 	*/
-	Fancy_Text_Print(TXT_NONE, 0, 0, TBLACK, TBLACK, TextFlags);
+	Fancy_Text_Print(TXT_NONE, 0, 0, (RemapControlType *)0, TBLACK, TextFlags);
 	LineHeight = FontHeight+FontYSpacing-1;
 	LineCount = (h-1) / LineHeight;
 }

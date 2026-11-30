@@ -228,10 +228,14 @@ BOOL WINAPI SetFileTime(HANDLE file, const FILETIME *, const FILETIME *, const F
 	EmuFile *f = As_File(file);
 	if (!f) return FALSE;
 	if (!written) return TRUE;
+#ifdef __EMSCRIPTEN__
+	return TRUE;	// the browser's file system keeps no settable times
+#else
 	struct timeval tv[2];
 	tv[0].tv_sec = tv[1].tv_sec = From_FileTime(*written);
 	tv[0].tv_usec = tv[1].tv_usec = 0;
 	return futimes(f->fd, tv) == 0;
+#endif
 }
 
 BOOL WINAPI GetFileInformationByHandle(HANDLE file, LPBY_HANDLE_FILE_INFORMATION info)

@@ -102,6 +102,6 @@ class CCFileClass : public CDFileClass
 		CCFileClass (CCFileClass const & );
 };
 
-class MixFileClass<CDFileClass>;
+// class MixFileClass<CDFileClass>;	// modified version: Watcom instantiation hint (see vectmpl.h)
 
 #endif

@@ -13,7 +13,9 @@
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
+#ifndef PORT_WEB
 #include "port_sdl.h"
+#endif
 #include "platform.h"
 
 /* --- Time ----------------------------------------------------------------- */
@@ -138,10 +140,17 @@ BOOL WINAPI ResetEvent(HANDLE) { return TRUE; }
 BOOL WINAPI SetEvent(HANDLE) { return TRUE; }
 
 /* Critical sections guard state shared with the audio callback. */
+#ifndef PORT_WEB
 void WINAPI InitializeCriticalSection(LPCRITICAL_SECTION cs) { cs->impl = SDL_CreateMutex(); }
 void WINAPI DeleteCriticalSection(LPCRITICAL_SECTION cs) { if (cs->impl) SDL_DestroyMutex((SDL_mutex *)cs->impl); cs->impl = 0; }
 void WINAPI EnterCriticalSection(LPCRITICAL_SECTION cs) { if (cs->impl) SDL_LockMutex((SDL_mutex *)cs->impl); }
 void WINAPI LeaveCriticalSection(LPCRITICAL_SECTION cs) { if (cs->impl) SDL_UnlockMutex((SDL_mutex *)cs->impl); }
+#else	/* the browser build is single-threaded */
+void WINAPI InitializeCriticalSection(LPCRITICAL_SECTION cs) { cs->impl = 0; }
+void WINAPI DeleteCriticalSection(LPCRITICAL_SECTION) {}
+void WINAPI EnterCriticalSection(LPCRITICAL_SECTION) {}
+void WINAPI LeaveCriticalSection(LPCRITICAL_SECTION) {}
+#endif
 
 /* --- Registry ------------------------------------------------------------- */
 

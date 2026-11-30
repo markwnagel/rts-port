@@ -52,6 +52,23 @@ jobs:
           test $code -eq 1
           grep -q "data files were not found" out.txt
 
+  web:
+    # The browser build, and its loader page tested in headless Chromium with
+    # empty stand-in archives (no game data).
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Emscripten
+        run: sudo apt-get update && sudo apt-get install -y emscripten cmake ninja-build
+      - name: Configure
+        run: emcmake cmake -S . -B build-web -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build-web
+      - name: Install Playwright
+        run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Browser smoke test
+        run: node tests/web/smoke.js build-web/code
+
   tests:
     runs-on: ubuntu-24.04
     steps:

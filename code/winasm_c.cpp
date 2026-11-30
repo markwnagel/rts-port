@@ -7,8 +7,13 @@
  * Part of a modified version of the GPL v3 Westwood/EA source release.
  */
 #include <string.h>
+#if defined(__i386__) || defined(__x86_64__)
 #include <cpuid.h>
 #include <x86intrin.h>
+#define PORT_X86 1
+#else
+#include "platform.h"
+#endif
 
 /* -------------------------------------------------------------------------
  * winasm.asm: 2x scaling of 320-wide movie frames for 640x400 playback.
@@ -93,6 +98,10 @@ char VendorID[20] = "Not available";
 
 bool __cdecl Detect_MMX_Availability(void)
 {
+#ifndef PORT_X86
+	CPUType = 5;				// a Pentium-class CPU, for the game's purposes
+	return false;
+#else
 	unsigned eax, ebx, ecx, edx;
 	CPUType = 4;
 	if (!__get_cpuid(0, &eax, &ebx, &ecx, &edx)) return false;
@@ -105,6 +114,7 @@ bool __cdecl Detect_MMX_Availability(void)
 	CPUType = (char)((eax >> 8) & 0x0F);
 	if (CPUType < 5) return false;
 	return (edx & 0x00800000) != 0;
+#endif
 }
 
 }	// extern "C"
@@ -178,7 +188,11 @@ int calcy(signed short value, short distance)
  */
 unsigned long Get_CPU_Clock(unsigned long &high)
 {
+#ifdef PORT_X86
 	unsigned long long t = __rdtsc();
+#else
+	unsigned long long t = (unsigned long long)Platform_Ticks_Ms() * 1000000ull;	// "1 GHz"
+#endif
 	high = (unsigned long)(t >> 32);
 	return (unsigned long)t;
 }

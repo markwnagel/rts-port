@@ -41,6 +41,11 @@
 #include	"list.h"
 #include	"edit.h"
 
+/* Modified version: used by the templates below, declared later in function.h.
+** Standard C++ needs non-dependent names declared before the template. */
+unsigned short Get_Build_Frame_Width(void const *dataptr);
+unsigned short Get_Build_Frame_Height(void const *dataptr);
+
 class DropListClass : public EditClass {
 	public:
 		DropListClass(int id, char * text, int max_len, TextPrintType flags, int x, int y, int w, int h, void const * up, void const * down);

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTS Port</title>
+<!-- A modified version of EA's GPL v3 source release; not affiliated with or endorsed by EA. -->
+<style>
+	:root { color-scheme: dark; }
+	html, body { margin: 0; height: 100%; background: #000; color: #ddd; font: 15px/1.45 system-ui, sans-serif; }
+	#stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+	canvas { display: block; max-width: 100vw; max-height: 100vh; width: auto; height: 100vh; aspect-ratio: 4 / 3;
+		object-fit: contain; image-rendering: pixelated; image-rendering: crisp-edges; outline: none; }
+	#panel { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; }
+	#panel[hidden] { display: none; }
+	.card { max-width: 34rem; width: 100%; background: #16181c; border: 1px solid #33373e; border-radius: 10px; padding: 20px 22px; }
+	h1 { font-size: 1.15rem; margin: 0 0 .4rem; }
+	p { margin: .5rem 0; color: #b9bec7; }
+	button { font: inherit; padding: .55rem 1rem; border-radius: 7px; border: 1px solid #4a8; background: #1f4d3a; color: #fff; cursor: pointer; }
+	button.secondary { border-color: #555; background: #262a30; }
+	button:disabled { opacity: .5; cursor: default; }
+	.row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
+	#progress { width: 100%; height: 8px; margin-top: .8rem; accent-color: #4a8; }
+	#status { min-height: 1.4em; white-space: pre-wrap; }
+	.error { color: #f39b8a; }
+	small { color: #8a9099; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="canvas" width="640" height="480" tabindex="0" oncontextmenu="event.preventDefault()"></canvas></div>
+<div id="panel">
+	<div class="card">
+		<h1>Real-time strategy, 1996 source port</h1>
+		<p>Runs the game in your browser from your own copy of its data files, loaded from the private location in <code>config.js</code>. The files are kept in this browser so later visits start straight away.</p>
+		<div id="status"></div>
+		<progress id="progress" max="1" value="0" hidden></progress>
+		<div class="row">
+			<button id="start">Start</button>
+			<button id="forget" class="secondary">Forget stored files</button>
+		</div>
+		<p><small>A modified version of EA's GPL v3 source release. Not affiliated with or endorsed by Electronic Arts.</small></p>
+	</div>
+</div>
+<script src="config.js"></script>
+<script src="loader.js"></script>
+</body>
+</html>
