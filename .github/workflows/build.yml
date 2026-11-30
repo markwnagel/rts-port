@@ -68,6 +68,16 @@ jobs:
         run: npm install --no-save playwright && npx playwright install --with-deps chromium
       - name: Browser smoke test
         run: node tests/web/smoke.js build-web/code
+      # The site without any game data: add config.js and your own files.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game-web
+          path: |
+            build-web/code/index.html
+            build-web/code/loader.js
+            build-web/code/config.example.js
+            build-web/code/game.js
+            build-web/code/game.wasm
 
   tests:
     runs-on: ubuntu-24.04

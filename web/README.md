@@ -26,6 +26,12 @@ cmake --build build-web
 `build-web/code/` then holds `index.html`, `loader.js`, `config.example.js`,
 `game.js` and `game.wasm`: the whole site.
 
+### Or download it
+
+Every CI run on GitHub uploads the built site as the **game-web** artifact
+(Actions → a `build` run → Artifacts). It is the compiled GPL code only, with
+no game data.
+
 ## Set it up
 
 1. Copy the site to a folder on your server, and next to it a `data/` folder
@@ -83,3 +89,11 @@ server must allow credentialed CORS for the page's origin
 - Network play is not part of the web build.
 - `tests/web/smoke.js` checks the page in headless Chromium with empty
   stand-in archives (no game data); CI runs it on every push.
+
+## Reporting problems
+
+Open the browser's developer console (F12, Console tab) before pressing
+**Start**. If something goes wrong, copy everything in the console (right
+click → Save as, or select all and copy) and say what you did and what you
+saw. A crash shows a stack trace with function names, which is usually
+enough to find the cause. The console never contains your data files.

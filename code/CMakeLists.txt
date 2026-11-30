@@ -285,6 +285,7 @@ else()
       -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=67108864 -sTOTAL_STACK=5242880
       -sFORCE_FILESYSTEM=1 -lidbfs.js
       -sINVOKE_RUN=0 -sEXIT_RUNTIME=1
+      --profiling-funcs                  # keep function names for readable crash stack traces
       "-sEXPORTED_RUNTIME_METHODS=['FS','callMain']"
       "-sEXPORTED_FUNCTIONS=['_main','_malloc','_free']")
     # The loader page goes next to game.js; config.js is the player's own.
